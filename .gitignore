@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Source design files
+*.af
+*.psd
+*.ai
+
+# Editor folders
+.vscode/
+.idea/

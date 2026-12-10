@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conoce synBios: nuestro propósito, cómo trabajamos con productores pecuarios y nuestros socios fabricantes en México.">
+  <title>Somos | synBios</title>
+
+  <!-- Google Fonts: Work Sans (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <div class="site-wrapper">
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-header" id="site-header">
+      <div class="container navbar">
+        <!-- Brand Logo -->
+        <a href="index.html" class="navbar__brand" aria-label="synBios - Inicio">
+          <img
+            src="Assets/Navbar/synBios_logo_s.png"
+            alt="synBios"
+            class="navbar__logo"
+            width="853"
+            height="424"
+          >
+        </a>
+
+        <!-- Navigation Menu (Desktop & Mobile Drawer) -->
+        <nav class="navbar__nav" id="primary-nav" aria-label="Navegación principal">
+          <ul class="navbar__menu">
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-especies"
+                data-dropdown-trigger="especies"
+              >
+                <span>Especies</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-especies" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-productos"
+                data-dropdown-trigger="productos"
+              >
+                <span>Productos</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-productos" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-fabricantes"
+                data-dropdown-trigger="fabricantes"
+              >
+                <span>Fabricantes</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-fabricantes" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item">
+              <a href="contacto.html" class="navbar__link">Contacto</a>
+            </li>
+
+            <li class="navbar__item">
+              <a href="somos.html" class="navbar__link navbar__link--active" aria-current="page">Somos</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Actions: Expandable Search + Mobile Hamburger -->
+        <div class="navbar__actions">
+          <form class="navbar-search" id="navbar-search" role="search" aria-label="Buscar en el sitio">
+            <button
+              type="button"
+              class="navbar-search__toggle"
+              id="search-toggle"
+              aria-label="Abrir buscador"
+              aria-expanded="false"
+              aria-controls="search-input"
+            >
+              <img
+                src="Assets/Navbar/Busqueda.png"
+                alt=""
+                class="navbar-search__icon"
+                width="28"
+                height="28"
+              >
+            </button>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              class="navbar-search__input"
+              placeholder="Buscar..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+              tabindex="-1"
+            >
+            <button
+              type="button"
+              class="navbar-search__clear"
+              id="search-clear"
+              aria-label="Cerrar buscador"
+              tabindex="-1"
+            >
+              &times;
+            </button>
+          </form>
+
+          <button
+            type="button"
+            class="navbar__hamburger"
+            id="nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Search Bar Tray -->
+      <div class="navbar-search-tray" id="search-tray" aria-hidden="true">
+        <div class="container">
+          <form class="navbar-search-tray__form" id="mobile-search-form" role="search" aria-label="Buscar en el sitio">
+            <img
+              src="Assets/Navbar/Busqueda.png"
+              alt=""
+              class="navbar-search-tray__icon"
+              width="28"
+              height="28"
+            >
+            <input
+              type="search"
+              id="mobile-search-input"
+              name="q"
+              class="navbar-search-tray__input"
+              placeholder="Buscar en synBios..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              class="navbar-search-tray__close"
+              id="mobile-search-close"
+              aria-label="Cerrar buscador"
+            >
+              &times;
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="site-main" id="main-content">
+      <!-- Page Hero Banner -->
+      <section class="page-banner" aria-labelledby="somos-banner-title">
+        <img
+          src="Assets/Somos/banner_somos.png"
+          alt="Producción ganadera, avícola y porcina"
+          class="page-banner__image"
+          width="1440"
+          height="351"
+        >
+        <div class="page-banner__overlay">
+          <div class="container">
+            <h1 class="page-banner__title" id="somos-banner-title">Somos</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Somos Intro -->
+      <section class="somos-intro" aria-labelledby="somos-intro-heading">
+        <div class="container somos-container">
+          <h2 class="somos-intro__heading reveal-down" id="somos-intro-heading">Somos</h2>
+          <p class="somos-intro__lead reveal-down" style="--reveal-delay: 80ms;">
+            para contribuir con nuestros clientes a lograr sus objetivos
+          </p>
+
+          <div class="somos-intro__body reveal-down" style="--reveal-delay: 160ms;">
+            <p class="somos-intro__subtitle">Nuestro Cliente es el Productor*</p>
+            <p>
+              Son los individuos y/o organizaciones que dedican su vida a producir carne, huevos, leche, pescado, lana.<br>
+              También son los productores de alimento para animales de compañía.
+            </p>
+          </div>
+
+          <p class="somos-intro__footnote reveal-down" style="--reveal-delay: 240ms;">
+            *Productor pecuario<br>
+            (consideramos también tener como clientes productores agrícolas en 2026)
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Nuestro Propósito (Interactive Expandable Boxes) -->
+      <section class="purpose-section" aria-labelledby="purpose-heading">
+        <div class="container somos-container">
+          <h2 class="purpose-section__heading reveal-down" id="purpose-heading">
+            Nuestro propósito (Nuestro Para qué)
+          </h2>
+
+          <div class="purpose-flow">
+            <!-- Step 1: ¿Para qué? -->
+            <div class="purpose-step purpose-step--first reveal-down" style="--reveal-delay: 80ms;">
+              <article class="purpose-card purpose-card--primary" data-purpose-card>
+                <div class="purpose-card__header">
+                  <h3 class="purpose-card__title purpose-card__title--lg">¿Para qué?</h3>
+                  <button
+                    type="button"
+                    class="purpose-card__toggle"
+                    aria-expanded="false"
+                    aria-controls="purpose-desc-1"
+                    aria-label="Mostrar descripción de ¿Para qué?"
+                    data-purpose-toggle
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="purpose-card__collapse" id="purpose-desc-1" aria-hidden="true">
+                  <div class="purpose-card__body">
+                    <p class="purpose-card__desc purpose-card__desc--lg">
+                      Para que su empresa logre sus objetivos de bienestar y productividad animal y rentabilidad.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Curved dashed orange connector 1 -> 2 (Desktop) -->
+              <svg
+                class="purpose-connector purpose-connector--first"
+                viewBox="0 0 180 130"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M168 4 C168 82, 102 114, 14 114"
+                  stroke="#ff5100"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M22 106 L11 114 L22 122"
+                  stroke="#ff5100"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Step 2: ¿Cómo lo hacemos? -->
+            <div class="purpose-step purpose-step--second reveal-down" style="--reveal-delay: 160ms;">
+              <article class="purpose-card" data-purpose-card>
+                <div class="purpose-card__header">
+                  <h3 class="purpose-card__title">¿Cómo lo hacemos?</h3>
+                  <button
+                    type="button"
+                    class="purpose-card__toggle"
+                    aria-expanded="false"
+                    aria-controls="purpose-desc-2"
+                    aria-label="Mostrar descripción de ¿Cómo lo hacemos?"
+                    data-purpose-toggle
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="purpose-card__collapse" id="purpose-desc-2" aria-hidden="true">
+                  <div class="purpose-card__body">
+                    <p class="purpose-card__desc">
+                      Colaboramos con compañías fabricantes que requieren y optan por confiar en synBios la representación, importación, almacenamiento, promoción, venta, distribución y servicio de sus productos en México.
+                    </p>
+                    <p class="purpose-card__desc">
+                      Con esto synBios cumple con su afán de incrementar la variedad de opciones e innovaciones que los productores y sus equipos de nutrición y salud pueden tener a su alcance para su óptima toma de decisiones.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Curved dashed orange connector 2 -> 3 (Desktop) -->
+              <svg
+                class="purpose-connector purpose-connector--second"
+                viewBox="0 0 180 130"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M168 4 C168 82, 102 114, 14 114"
+                  stroke="#ff5100"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M22 106 L11 114 L22 122"
+                  stroke="#ff5100"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Step 3: ¿Qué hacemos? -->
+            <div class="purpose-step purpose-step--third reveal-down" style="--reveal-delay: 240ms;">
+              <article class="purpose-card" data-purpose-card>
+                <div class="purpose-card__header">
+                  <h3 class="purpose-card__title">¿Qué hacemos?</h3>
+                  <button
+                    type="button"
+                    class="purpose-card__toggle"
+                    aria-expanded="false"
+                    aria-controls="purpose-desc-3"
+                    aria-label="Mostrar descripción de ¿Qué hacemos?"
+                    data-purpose-toggle
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="purpose-card__collapse" id="purpose-desc-3" aria-hidden="true">
+                  <div class="purpose-card__body">
+                    <p class="purpose-card__desc">
+                      Servimos a nuestro Cliente de acuerdo a sus necesidades, directamente en su organización, y/o a través de plantas de premezclas y de alimento balanceado.
+                    </p>
+                    <p class="purpose-card__desc">
+                      Servimos también a nuestros Clientes a través de una red de distribuidores con algunos productos.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Nuestros socios fabricantes -->
+      <section class="partners-section" aria-labelledby="partners-heading">
+        <div class="container somos-container">
+          <h2 class="partners-section__heading reveal-down" id="partners-heading">
+            Nuestros socios<br>fabricantes
+          </h2>
+
+          <ul class="partners-grid" aria-label="Logotipos de socios fabricantes">
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 40ms;">
+              <img src="Assets/Somos/Arm%20%26%20hammer%20logo.png" alt="Arm &amp; Hammer" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 80ms;">
+              <img src="Assets/Somos/B%2BS%20logo.png" alt="Berg+Schmidt Animal Nutrition" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 120ms;">
+              <img src="Assets/Somos/Chemlock%20Nutrition%20logo.png" alt="Chemlock Nutrition" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 160ms;">
+              <img src="Assets/Somos/Dohrman-Enterpises-logo.png" alt="Dohrman Enterprises" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 200ms;">
+              <img src="Assets/Somos/DPI%20logo.png" alt="DPI Global" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 240ms;">
+              <img src="Assets/Somos/EW%20nutrition%20logo.png" alt="EW Nutrition" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 280ms;">
+              <img src="Assets/Somos/Novonesis%20logo.png" alt="Novonesis" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 320ms;">
+              <img src="Assets/Somos/Passion%20AG%20logo.png" alt="Passion AG" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 360ms;">
+              <img src="Assets/Somos/Phode%CC%81-logo.png" alt="Phodé" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 400ms;">
+              <img src="Assets/Somos/Silostop%20logo.png" alt="Silostop" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 440ms;">
+              <img src="Assets/Somos/Vetagro%20logo.png" alt="Vetagro" class="partners-grid__logo" loading="lazy">
+            </li>
+            <li class="partners-grid__item reveal-down" style="--reveal-delay: 480ms;">
+              <img src="Assets/Somos/Zinpro%20logo.png" alt="Zinpro" class="partners-grid__logo" loading="lazy">
+            </li>
+          </ul>
+
+          <div class="back-to-top-wrap">
+            <button
+              type="button"
+              class="back-to-top"
+              id="back-to-top"
+              aria-label="Volver al inicio de la página"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 15L12 9L18 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer__grid">
+        <!-- Column 1: Logo & Tagline -->
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__logo-link" aria-label="synBios - Inicio">
+            <img
+              src="Assets/Footer/synBios_horizontal_tagdoslineas_Blanco.png"
+              alt="synBios - Soluciones productivas. Óptimo bienestar animal."
+              class="footer__logo"
+              width="311"
+              height="67"
+            >
+          </a>
+        </div>
+
+        <!-- Column 2: Social & Email -->
+        <div class="footer__col footer__col--contact">
+          <a
+            href="https://www.linkedin.com/company/synbios-mx/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+            aria-label="LinkedIn de synBios"
+          >
+            <img
+              src="Assets/Footer/In-White.png"
+              alt="LinkedIn"
+              class="footer__icon footer__icon--linkedin"
+              width="20"
+              height="19"
+            >
+          </a>
+
+          <a href="mailto:informacion@synbios.com.mx" class="footer__email-link">
+            <img
+              src="Assets/Footer/email icon blanco.png"
+              alt=""
+              class="footer__icon footer__icon--email"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
+            <span>informacion@synbios.com.mx</span>
+          </a>
+        </div>
+
+        <!-- Column 3: Legal & Copyright -->
+        <div class="footer__col footer__col--legal">
+          <a href="aviso-de-privacidad.html" class="footer__legal-link">Aviso de Privacidad</a>
+          <p class="footer__copyright">Copyright &copy; synBios 2026</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Search Feedback Toast -->
+  <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

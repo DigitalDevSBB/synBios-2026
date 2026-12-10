@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aviso de Privacidad de synBios S.A. de C.V. conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.">
+  <title>Aviso de Privacidad | synBios</title>
+
+  <!-- Google Fonts: Work Sans (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <div class="site-wrapper">
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-header" id="site-header">
+      <div class="container navbar">
+        <!-- Brand Logo -->
+        <a href="index.html" class="navbar__brand" aria-label="synBios - Inicio">
+          <img
+            src="Assets/Navbar/synBios_logo_s.png"
+            alt="synBios"
+            class="navbar__logo"
+            width="853"
+            height="424"
+          >
+        </a>
+
+        <!-- Navigation Menu (Desktop & Mobile Drawer) -->
+        <nav class="navbar__nav" id="primary-nav" aria-label="Navegación principal">
+          <ul class="navbar__menu">
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-especies"
+                data-dropdown-trigger="especies"
+              >
+                <span>Especies</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-especies" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-productos"
+                data-dropdown-trigger="productos"
+              >
+                <span>Productos</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-productos" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-fabricantes"
+                data-dropdown-trigger="fabricantes"
+              >
+                <span>Fabricantes</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-fabricantes" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Próximamente</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item">
+              <a href="contacto.html" class="navbar__link">Contacto</a>
+            </li>
+
+            <li class="navbar__item">
+              <a href="somos.html" class="navbar__link">Somos</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Actions: Expandable Search + Mobile Hamburger -->
+        <div class="navbar__actions">
+          <form class="navbar-search" id="navbar-search" role="search" aria-label="Buscar en el sitio">
+            <button
+              type="button"
+              class="navbar-search__toggle"
+              id="search-toggle"
+              aria-label="Abrir buscador"
+              aria-expanded="false"
+              aria-controls="search-input"
+            >
+              <img
+                src="Assets/Navbar/Busqueda.png"
+                alt=""
+                class="navbar-search__icon"
+                width="28"
+                height="28"
+              >
+            </button>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              class="navbar-search__input"
+              placeholder="Buscar..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+              tabindex="-1"
+            >
+            <button
+              type="button"
+              class="navbar-search__clear"
+              id="search-clear"
+              aria-label="Cerrar buscador"
+              tabindex="-1"
+            >
+              &times;
+            </button>
+          </form>
+
+          <button
+            type="button"
+            class="navbar__hamburger"
+            id="nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Search Bar Tray -->
+      <div class="navbar-search-tray" id="search-tray" aria-hidden="true">
+        <div class="container">
+          <form class="navbar-search-tray__form" id="mobile-search-form" role="search" aria-label="Buscar en el sitio">
+            <img
+              src="Assets/Navbar/Busqueda.png"
+              alt=""
+              class="navbar-search-tray__icon"
+              width="28"
+              height="28"
+            >
+            <input
+              type="search"
+              id="mobile-search-input"
+              name="q"
+              class="navbar-search-tray__input"
+              placeholder="Buscar en synBios..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              class="navbar-search-tray__close"
+              id="mobile-search-close"
+              aria-label="Cerrar buscador"
+            >
+              &times;
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="site-main" id="main-content">
+      <section class="legal-section" aria-labelledby="privacy-title">
+        <div class="container legal-section__container">
+          <h1 class="page-heading" id="privacy-title">Aviso de Privacidad</h1>
+
+          <article class="legal-content">
+            <div class="legal-block">
+              <h2 class="legal-block__title">1. IDENTIFICACIÓN DEL RESPONSABLE</h2>
+              <p>
+                synBios S.A. de C.V. es el responsable del tratamiento de sus datos personales (en este aviso de privacidad, se hará referencia a él como "synBios", "nosotros", "nos" o "nuestro"), el responsable para efectos de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y sus disposiciones reglamentarias aplicables (la "Ley de Datos Personales"), con domicilio en Ciruelos, 137-112, Jurica, Querétaro, Querétaro, CP. 76100; le informa que tratará los datos personales que recabe de Usted con las siguientes finalidades.
+              </p>
+            </div>
+
+            <div class="legal-block">
+              <h2 class="legal-block__title">2. FINALIDADES</h2>
+              <p>
+                La principal finalidad para la cual synBios trata sus datos personales es para proveer aquellos servicios derivados de cualquier solicitud de prestación de servicios que suscriba con synBios; cualquier servicio relacionado con el uso de sitios web y/o cualesquiera otros servicios que usted voluntariamente decida adquirir (en lo sucesivo y conjuntamente referidos como los "Servicios").
+              </p>
+              <p>Categorías de datos personales sujetos a tratamiento.</p>
+              <p>
+                Para la prestación de nuestros Servicios, y para cumplir con las finalidades del tratamiento señaladas en el presente Aviso de Privacidad, es necesario que synBios trate los siguientes datos personales:
+              </p>
+              <p>Datos personales consecuencia de los Servicios</p>
+              <p>
+                synBios dará tratamiento a las siguientes categorías de datos personales: datos de autenticación, datos de contacto, datos de ubicación de su dispositivo, datos sobre sus preferencias.
+              </p>
+              <p>Finalidades primarias del tratamiento.</p>
+              <p>
+                synBios tratará los datos personales descritos en el presente Aviso de Privacidad para llevar a cabo alguna o todas las actividades necesarias para el desarrollo y cumplimiento de las obligaciones que se originen y deriven de los Servicios, que incluyen las siguientes finalidades:
+              </p>
+              <ul class="legal-list legal-list--bullets">
+                <li>
+                  synBios lo podrá contactar a través de llamadas telefónicas, envío de comunicaciones a través de correos electrónicos, mensajes cortos y demás medios de comunicación físicos y/o electrónicos. Lo anterior, para cualquier situación relacionada con el uso y gestión de los Servicios, así como para informarle sobre cualquier beneficio al que se hubiere hecho acreedor como consecuencia de los mismos.
+                </li>
+                <li>
+                  Atender y dar seguimiento a investigaciones y revisiones de quejas y/o reclamaciones relacionadas con la detección, prevención y combate de conductas que pudieran contravenir lo dispuesto en la normatividad aplicable y/o con los Servicios que synBios ofrece.
+                </li>
+                <li>
+                  Dar cumplimiento a la obligación de cooperación con instancias de seguridad y justicia en términos de lo dispuesto por la normatividad aplicable, así como a los requerimientos de autoridades competentes en los casos legalmente previstos.
+                </li>
+              </ul>
+            </div>
+
+            <div class="legal-block">
+              <h2 class="legal-block__title">3. Cookies</h2>
+              <p>
+                Le informamos que en nuestros sitios de internet y aplicaciones podemos hacer uso de cookies, web beacons y otras tecnologías de rastreo que nos permiten cumplir con las finalidades informadas en el presente Aviso de Privacidad. Nuestro sitio cuenta con una política de cookies aplicable.
+              </p>
+            </div>
+
+            <div class="legal-block">
+              <h2 class="legal-block__title">4. Procedimiento ARCO y revocación del consentimiento</h2>
+              <p>
+                Para el ejercicio de sus Derechos ARCO y/o la revocación de su consentimiento para el tratamiento de sus datos personales por synBios, agradeceremos presente una solicitud ("Solicitud de Ejercicio de Derechos ARCO") al correo electrónico <a href="mailto:informacion@synbios.com.mx" class="legal-link">informacion@synbios.com.mx</a>, acompañando la siguiente información:
+              </p>
+              <ol class="legal-list legal-list--ordered">
+                <li>
+                  Nombre y datos de contacto como domicilio completo (calle, número interior y/o exterior, colonia, código postal, ciudad y estado) y/o correo electrónico;
+                </li>
+                <li>
+                  Identificación con la que acredite su personalidad (credencial para votar, pasaporte vigente, cédula profesional o documento migratorio).
+                </li>
+                <li>
+                  En caso de no ser el titular quien presente la solicitud, el documento que acredite la existencia de la representación, es decir, instrumento público o carta poder firmada ante dos testigos, junto con identificación del titular, del representante y de los testigos (credencial para votar, pasaporte vigente, cédula profesional o documento migratorio).
+                </li>
+              </ol>
+              <p>synBios podrá negar el ejercicio de los Derechos ARCO, en los siguientes supuestos:</p>
+              <ul class="legal-list legal-list--dashes">
+                <li>Cuando el solicitante no sea el titular de los datos personales, o no pueda acreditar la representación del titular;</li>
+                <li>Cuando sus datos personales no obren en la base de datos de synBios;</li>
+                <li>Cuando se lesionen los derechos de un tercero;</li>
+                <li>Cuando exista un impedimento legal o la resolución de una autoridad competente, que restrinja sus Derechos ARCO;</li>
+                <li>En caso de cancelación, cuando los datos personales sean objeto de tratamiento para la prevención o para el diagnóstico médico o la gestión de servicios de salud; y,</li>
+                <li>Cuando la rectificación, cancelación u oposición haya sido previamente realizada.</li>
+              </ul>
+              <p>
+                La Negativa podrá ser parcial, en cuyo caso synBios efectuará el acceso, rectificación, cancelación u oposición en la parte procedente.
+              </p>
+              <p>
+                El ejercicio de los "Derechos ARCO" será gratuito, pero en caso de que en un período menor a doce meses se presenten dos solicitudes o más, synBios podrá realizar cobros por la emisión de copias de documentos. En caso de que el Solicitante requiera de la certificación de documentos, deberá hacer previamente el pago correspondiente conforme a las indicaciones que al efecto se le den a conocer. El solicitante deberá cubrir los gastos justificados de envío o el costo de reproducción en copias u otros formatos.
+              </p>
+            </div>
+
+            <div class="legal-block">
+              <h2 class="legal-block__title">5. Transferencia</h2>
+              <p>
+                Nuestro sitio web puede contener enlaces a sitios web, complementos y aplicaciones de terceros. Hacer clic en estos enlaces o habilitar estas conexiones puede permitir que terceros recopilen o compartan datos sobre usted. No controlamos estos sitios web de terceros y no somos responsables de sus declaraciones de privacidad. Cuando abandone nuestro sitio web, le recomendamos que lea el aviso de privacidad de todos los demás sitios web que visite.
+              </p>
+            </div>
+
+            <div class="legal-block">
+              <h2 class="legal-block__title">6. MODIFICACIONES AL AVISO DE PRIVACIDAD</h2>
+              <p>
+                Esta versión se actualizó por última vez el 06 de mayo de 2026, y las versiones anteriores se pueden obtener comunicándose con nosotros. Podemos actualizar este aviso de privacidad periódicamente para cumplir con las leyes de protección de datos aplicables, por lo que le rogamos que vuelva a consultar aquí para conocer las actualizaciones.
+              </p>
+              <p>
+                Es importante que los datos personales que tenemos sobre usted sean precisos y actuales. Por favor, manténganos informados si sus datos personales cambian durante su relación con nosotros.
+              </p>
+            </div>
+
+            <p class="legal-updated">Fecha de actualización: 06 de mayo de 2026</p>
+          </article>
+
+          <div class="back-to-top-wrap">
+            <button
+              type="button"
+              class="back-to-top"
+              id="back-to-top"
+              aria-label="Volver al inicio de la página"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 15L12 9L18 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer__grid">
+        <!-- Column 1: Logo & Tagline -->
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__logo-link" aria-label="synBios - Inicio">
+            <img
+              src="Assets/Footer/synBios_horizontal_tagdoslineas_Blanco.png"
+              alt="synBios - Soluciones productivas. Óptimo bienestar animal."
+              class="footer__logo"
+              width="311"
+              height="67"
+            >
+          </a>
+        </div>
+
+        <!-- Column 2: Social & Email -->
+        <div class="footer__col footer__col--contact">
+          <a
+            href="https://www.linkedin.com/company/synbios-mx/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+            aria-label="LinkedIn de synBios"
+          >
+            <img
+              src="Assets/Footer/In-White.png"
+              alt="LinkedIn"
+              class="footer__icon footer__icon--linkedin"
+              width="20"
+              height="19"
+            >
+          </a>
+
+          <a href="mailto:informacion@synbios.com.mx" class="footer__email-link">
+            <img
+              src="Assets/Footer/email icon blanco.png"
+              alt=""
+              class="footer__icon footer__icon--email"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
+            <span>informacion@synbios.com.mx</span>
+          </a>
+        </div>
+
+        <!-- Column 3: Legal & Copyright -->
+        <div class="footer__col footer__col--legal">
+          <a href="aviso-de-privacidad.html" class="footer__legal-link" aria-current="page">Aviso de Privacidad</a>
+          <p class="footer__copyright">Copyright &copy; synBios 2026</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Search Feedback Toast -->
+  <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
