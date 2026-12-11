@@ -715,6 +715,73 @@
   }
 
   /* ========================================================================
+     8. Partners Vertical Timeline (Scroll-Driven Line + Choreographed Reveal)
+     ======================================================================== */
+  function initPartnersTimeline() {
+    const timeline = document.getElementById('partners-timeline');
+    const lineFill = document.getElementById('timeline-line-fill');
+    if (!timeline || !lineFill) return;
+
+    const items = Array.from(timeline.querySelectorAll('[data-timeline-item]'));
+    if (items.length === 0) return;
+
+    if (prefersReducedMotion) {
+      lineFill.style.height = '100%';
+      items.forEach((item) => item.classList.add('is-active'));
+      return;
+    }
+
+    document.documentElement.classList.add('js-timeline-enabled');
+
+    let rafPending = false;
+
+    function updateTimelineOnScroll() {
+      rafPending = false;
+
+      const timelineRect = timeline.getBoundingClientRect();
+      const totalHeight = timelineRect.height;
+      if (totalHeight <= 0) return;
+
+      const viewportH = window.innerHeight;
+      const triggerY = viewportH * 0.72;
+      const atPageBottom =
+        window.scrollY + viewportH >= document.documentElement.scrollHeight - 40;
+
+      let filledPx = triggerY - timelineRect.top;
+      if (atPageBottom && timelineRect.top < viewportH) {
+        filledPx = totalHeight;
+      }
+      filledPx = Math.max(0, Math.min(totalHeight, filledPx));
+
+      const progressPct = (filledPx / totalHeight) * 100;
+      lineFill.style.height = `${progressPct.toFixed(2)}%`;
+
+      items.forEach((item) => {
+        if (item.classList.contains('is-active')) return;
+        const dot = item.querySelector('.timeline-item__dot');
+        const dotRect = dot ? dot.getBoundingClientRect() : item.getBoundingClientRect();
+        const dotCenterOffset = dotRect.top - timelineRect.top + dotRect.height / 2;
+
+        if (filledPx >= dotCenterOffset - 12 || atPageBottom) {
+          item.classList.add('is-active');
+        }
+      });
+    }
+
+    function requestTimelineUpdate() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(updateTimelineOnScroll);
+    }
+
+    window.addEventListener('scroll', requestTimelineUpdate, { passive: true });
+    window.addEventListener('resize', requestTimelineUpdate, { passive: true });
+
+    // Initial evaluation in case timeline is already in view
+    updateTimelineOnScroll();
+  }
+
+  /* ========================================================================
      Bootstrap
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -725,5 +792,6 @@
     initContactForm();
     initScrollReveal();
     initPurposeCards();
+    initPartnersTimeline();
   });
 })();

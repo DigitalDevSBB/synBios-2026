@@ -190,11 +190,11 @@
       <!-- Page Hero Banner -->
       <section class="page-banner" aria-labelledby="somos-banner-title">
         <img
-          src="Assets/Somos/banner_somos.png"
+          src="Assets/Somos/banner_somos.jpg"
           alt="Producción ganadera, avícola y porcina"
           class="page-banner__image"
-          width="1440"
-          height="351"
+          width="1920"
+          height="640"
         >
         <div class="page-banner__overlay">
           <div class="container">
@@ -206,12 +206,11 @@
       <!-- Section 1: Somos Intro -->
       <section class="somos-intro" aria-labelledby="somos-intro-heading">
         <div class="container somos-container">
-          <h2 class="somos-intro__heading reveal-down" id="somos-intro-heading">Somos</h2>
-          <p class="somos-intro__lead reveal-down" style="--reveal-delay: 80ms;">
-            para contribuir con nuestros clientes a lograr sus objetivos
-          </p>
+          <h2 class="somos-intro__lead-single reveal-down" id="somos-intro-heading">
+            <strong>Somos</strong> para contribuir con nuestros clientes a lograr sus objetivos.
+          </h2>
 
-          <div class="somos-intro__body reveal-down" style="--reveal-delay: 160ms;">
+          <div class="somos-intro__body reveal-down" style="--reveal-delay: 140ms;">
             <p class="somos-intro__subtitle">Nuestro Cliente es el Productor*</p>
             <p>
               Son los individuos y/o organizaciones que dedican su vida a producir carne, huevos, leche, pescado, lana.<br>
@@ -219,9 +218,9 @@
             </p>
           </div>
 
-          <p class="somos-intro__footnote reveal-down" style="--reveal-delay: 240ms;">
+          <p class="somos-intro__footnote reveal-down" style="--reveal-delay: 220ms;">
             *Productor pecuario<br>
-            (consideramos también tener como clientes productores agrícolas en 2026)
+            (consideramos también tener como clientes productores agrícolas en 2028).
           </p>
         </div>
       </section>
@@ -373,51 +372,139 @@
         </div>
       </section>
 
-      <!-- Section 3: Nuestros socios fabricantes -->
+      <!-- Section 3: Nuestros socios fabricantes (Animated Vertical Timeline) -->
       <section class="partners-section" aria-labelledby="partners-heading">
         <div class="container somos-container">
-          <h2 class="partners-section__heading reveal-down" id="partners-heading">
-            Nuestros socios<br>fabricantes
-          </h2>
+          <div class="partners-timeline-layout">
+            <h2 class="partners-section__heading reveal-down" id="partners-heading">
+              Nuestros socios<br>fabricantes
+            </h2>
 
-          <ul class="partners-grid" aria-label="Logotipos de socios fabricantes">
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 40ms;">
-              <img src="Assets/Somos/Arm%20%26%20hammer%20logo.png" alt="Arm &amp; Hammer" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 80ms;">
-              <img src="Assets/Somos/B%2BS%20logo.png" alt="Berg+Schmidt Animal Nutrition" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 120ms;">
-              <img src="Assets/Somos/Chemlock%20Nutrition%20logo.png" alt="Chemlock Nutrition" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 160ms;">
-              <img src="Assets/Somos/Dohrman-Enterpises-logo.png" alt="Dohrman Enterprises" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 200ms;">
-              <img src="Assets/Somos/DPI%20logo.png" alt="DPI Global" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 240ms;">
-              <img src="Assets/Somos/EW%20nutrition%20logo.png" alt="EW Nutrition" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 280ms;">
-              <img src="Assets/Somos/Novonesis%20logo.png" alt="Novonesis" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 320ms;">
-              <img src="Assets/Somos/Passion%20AG%20logo.png" alt="Passion AG" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 360ms;">
-              <img src="Assets/Somos/Phode%CC%81-logo.png" alt="Phodé" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 400ms;">
-              <img src="Assets/Somos/Silostop%20logo.png" alt="Silostop" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 440ms;">
-              <img src="Assets/Somos/Vetagro%20logo.png" alt="Vetagro" class="partners-grid__logo" loading="lazy">
-            </li>
-            <li class="partners-grid__item reveal-down" style="--reveal-delay: 480ms;">
-              <img src="Assets/Somos/Zinpro%20logo.png" alt="Zinpro" class="partners-grid__logo" loading="lazy">
-            </li>
-          </ul>
+            <div class="partners-timeline" id="partners-timeline" aria-label="Línea de tiempo de socios fabricantes">
+              <!-- Scroll-driven vertical orange spine -->
+              <div class="partners-timeline__track" aria-hidden="true">
+                <div class="partners-timeline__line-fill" id="timeline-line-fill"></div>
+              </div>
+
+              <!-- 2025 (Right) -->
+              <article class="timeline-item timeline-item--right" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2025</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/Chemlock%20Nutrition%20logo.png" alt="Chemlock Nutrition" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 1;">
+                      <img src="Assets/Somos/B%2BS%20logo.png" alt="Berg+Schmidt Animal Nutrition" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 2;">
+                      <img src="Assets/Somos/EW%20nutrition%20logo.png" alt="EW Nutrition" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 3;">
+                      <img src="Assets/Somos/Vetagro%20logo.png" alt="Vetagro" class="timeline-item__logo" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2013 (Left) -->
+              <article class="timeline-item timeline-item--left" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2013</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/Zinpro%20logo.png" alt="Zinpro" class="timeline-item__logo timeline-item__logo--tall" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2012 (Right) -->
+              <article class="timeline-item timeline-item--right" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2012</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/Phode%CC%81-logo.png" alt="Phodé" class="timeline-item__logo timeline-item__logo--tall" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2008 (Left) -->
+              <article class="timeline-item timeline-item--left" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2008</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/DPI%20logo.png" alt="DPI Global" class="timeline-item__logo timeline-item__logo--tall" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2002 (Right) -->
+              <article class="timeline-item timeline-item--right" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2002</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/Passion%20AG%20logo.png" alt="Passion AG" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 1;">
+                      <img src="Assets/Somos/Silostop%20logo.png" alt="Silostop" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 2;">
+                      <img src="Assets/Somos/Dohrman-Enterpises-logo.png" alt="Dohrman Enterprises" class="timeline-item__logo timeline-item__logo--tall" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2000 (Left) -->
+              <article class="timeline-item timeline-item--left" data-timeline-item>
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-item__content">
+                  <div class="timeline-item__header">
+                    <span class="timeline-item__year">2000</span>
+                    <span class="timeline-item__branch" aria-hidden="true"></span>
+                  </div>
+                  <div class="timeline-item__logos">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 0;">
+                      <img src="Assets/Somos/Novonesis%20logo.png" alt="Novonesis" class="timeline-item__logo timeline-item__logo--wide" loading="lazy">
+                    </div>
+                    <hr class="timeline-item__logo-divider" style="--logo-index: 1;" aria-hidden="true">
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 2;">
+                      <img src="Assets/Somos/ChrHansen_logo.png" alt="Chr. Hansen" class="timeline-item__logo" loading="lazy">
+                    </div>
+                    <div class="timeline-item__logo-wrap" style="--logo-index: 3;">
+                      <img src="Assets/Somos/Arm%20%26%20hammer%20logo.png" alt="Arm &amp; Hammer" class="timeline-item__logo timeline-item__logo--tall" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
 
           <div class="back-to-top-wrap">
             <button
