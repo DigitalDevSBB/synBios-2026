@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="En synBios apoyamos la producción de alimentos sanos y seguros desde el campo. Soluciones productivas y óptimo bienestar animal.">
+  <meta name="description"
+    content="En synBios apoyamos la producción de alimentos sanos y seguros desde el campo. Soluciones productivas y óptimo bienestar animal.">
   <title>synBios | Optimizando la productividad animal</title>
 
   <!-- Google Fonts: Work Sans (400, 500, 600, 700) -->
@@ -14,6 +16,7 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
   <div class="site-wrapper">
     <!-- ==================== NAVBAR ==================== -->
@@ -21,29 +24,19 @@
       <div class="container navbar">
         <!-- Brand Logo -->
         <a href="index.html" class="navbar__brand" aria-label="synBios - Inicio">
-          <img
-            src="Assets/Navbar/synBios_logo_s.png"
-            alt="synBios"
-            class="navbar__logo"
-            width="853"
-            height="424"
-          >
+          <img src="Assets/Navbar/synBios_logo_s.png" alt="synBios" class="navbar__logo" width="853" height="424">
         </a>
 
         <!-- Navigation Menu (Desktop & Mobile Drawer) -->
         <nav class="navbar__nav" id="primary-nav" aria-label="Navegación principal">
           <ul class="navbar__menu">
             <li class="navbar__item navbar__item--has-dropdown">
-              <button
-                type="button"
-                class="navbar__link navbar__dropdown-toggle"
-                aria-expanded="false"
-                aria-controls="dropdown-especies"
-                data-dropdown-trigger="especies"
-              >
+              <button type="button" class="navbar__link navbar__dropdown-toggle" aria-expanded="false"
+                aria-controls="dropdown-especies" data-dropdown-trigger="especies">
                 <span>Especies</span>
                 <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
                 </svg>
               </button>
               <ul class="navbar__dropdown" id="dropdown-especies" role="menu">
@@ -52,16 +45,12 @@
             </li>
 
             <li class="navbar__item navbar__item--has-dropdown">
-              <button
-                type="button"
-                class="navbar__link navbar__dropdown-toggle"
-                aria-expanded="false"
-                aria-controls="dropdown-productos"
-                data-dropdown-trigger="productos"
-              >
+              <button type="button" class="navbar__link navbar__dropdown-toggle" aria-expanded="false"
+                aria-controls="dropdown-productos" data-dropdown-trigger="productos">
                 <span>Productos</span>
                 <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
                 </svg>
               </button>
               <ul class="navbar__dropdown" id="dropdown-productos" role="menu">
@@ -70,16 +59,12 @@
             </li>
 
             <li class="navbar__item navbar__item--has-dropdown">
-              <button
-                type="button"
-                class="navbar__link navbar__dropdown-toggle"
-                aria-expanded="false"
-                aria-controls="dropdown-fabricantes"
-                data-dropdown-trigger="fabricantes"
-              >
+              <button type="button" class="navbar__link navbar__dropdown-toggle" aria-expanded="false"
+                aria-controls="dropdown-fabricantes" data-dropdown-trigger="fabricantes">
                 <span>Fabricantes</span>
                 <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
                 </svg>
               </button>
               <ul class="navbar__dropdown" id="dropdown-fabricantes" role="menu">
@@ -100,51 +85,20 @@
         <!-- Actions: Expandable Search + Mobile Hamburger -->
         <div class="navbar__actions">
           <form class="navbar-search" id="navbar-search" role="search" aria-label="Buscar en el sitio">
-            <button
-              type="button"
-              class="navbar-search__toggle"
-              id="search-toggle"
-              aria-label="Abrir buscador"
-              aria-expanded="false"
-              aria-controls="search-input"
-            >
-              <img
-                src="Assets/Navbar/Busqueda.png"
-                alt=""
-                class="navbar-search__icon"
-                width="28"
-                height="28"
-              >
+            <button type="button" class="navbar-search__toggle" id="search-toggle" aria-label="Abrir buscador"
+              aria-expanded="false" aria-controls="search-input">
+              <img src="Assets/Navbar/Busqueda.png" alt="" class="navbar-search__icon" width="28" height="28">
             </button>
-            <input
-              type="search"
-              id="search-input"
-              name="q"
-              class="navbar-search__input"
-              placeholder="Buscar..."
-              aria-label="Palabras a buscar"
-              autocomplete="off"
-              tabindex="-1"
-            >
-            <button
-              type="button"
-              class="navbar-search__clear"
-              id="search-clear"
-              aria-label="Cerrar buscador"
-              tabindex="-1"
-            >
+            <input type="search" id="search-input" name="q" class="navbar-search__input" placeholder="Buscar..."
+              aria-label="Palabras a buscar" autocomplete="off" tabindex="-1">
+            <button type="button" class="navbar-search__clear" id="search-clear" aria-label="Cerrar buscador"
+              tabindex="-1">
               &times;
             </button>
           </form>
 
-          <button
-            type="button"
-            class="navbar__hamburger"
-            id="nav-toggle"
-            aria-label="Abrir menú de navegación"
-            aria-expanded="false"
-            aria-controls="primary-nav"
-          >
+          <button type="button" class="navbar__hamburger" id="nav-toggle" aria-label="Abrir menú de navegación"
+            aria-expanded="false" aria-controls="primary-nav">
             <span class="navbar__hamburger-line"></span>
             <span class="navbar__hamburger-line"></span>
             <span class="navbar__hamburger-line"></span>
@@ -156,28 +110,11 @@
       <div class="navbar-search-tray" id="search-tray" aria-hidden="true">
         <div class="container">
           <form class="navbar-search-tray__form" id="mobile-search-form" role="search" aria-label="Buscar en el sitio">
-            <img
-              src="Assets/Navbar/Busqueda.png"
-              alt=""
-              class="navbar-search-tray__icon"
-              width="28"
-              height="28"
-            >
-            <input
-              type="search"
-              id="mobile-search-input"
-              name="q"
-              class="navbar-search-tray__input"
-              placeholder="Buscar en synBios..."
-              aria-label="Palabras a buscar"
-              autocomplete="off"
-            >
-            <button
-              type="button"
-              class="navbar-search-tray__close"
-              id="mobile-search-close"
-              aria-label="Cerrar buscador"
-            >
+            <img src="Assets/Navbar/Busqueda.png" alt="" class="navbar-search-tray__icon" width="28" height="28">
+            <input type="search" id="mobile-search-input" name="q" class="navbar-search-tray__input"
+              placeholder="Buscar en synBios..." aria-label="Palabras a buscar" autocomplete="off">
+            <button type="button" class="navbar-search-tray__close" id="mobile-search-close"
+              aria-label="Cerrar buscador">
               &times;
             </button>
           </form>
@@ -188,97 +125,43 @@
     <!-- ==================== MAIN CONTENT ==================== -->
     <main class="site-main" id="main-content">
       <!-- Hero Carousel Section -->
-      <section
-        class="hero-carousel"
-        id="hero-carousel"
-        aria-roledescription="carousel"
-        aria-label="Soluciones para productividad animal"
-      >
+      <section class="hero-carousel" id="hero-carousel" aria-roledescription="carousel"
+        aria-label="Soluciones para productividad animal">
         <div class="hero-carousel__viewport">
           <div class="hero-carousel__track" id="carousel-track">
             <!-- Slide 1: Cerdos -->
-            <div
-              class="hero-carousel__slide hero-carousel__slide--light is-active"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="1 de 5: Cerdos"
-              data-slide-index="0"
-            >
-              <img
-                src="Assets/Home/banner_cerdos.png"
-                alt="Producción porcina saludable"
-                class="hero-carousel__image"
-                width="1440"
-                height="380"
-              >
+            <div class="hero-carousel__slide hero-carousel__slide--light is-active" role="group"
+              aria-roledescription="slide" aria-label="1 de 5: Cerdos" data-slide-index="0">
+              <img src="Assets/Home/banner_cerdos.png" alt="Producción porcina saludable" class="hero-carousel__image"
+                width="1440" height="380">
             </div>
 
             <!-- Slide 2: Ganado de Leche -->
-            <div
-              class="hero-carousel__slide hero-carousel__slide--dark"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="2 de 5: Ganado de leche"
-              data-slide-index="1"
-            >
-              <img
-                src="Assets/Home/banner_ganado-leche.png"
-                alt="Ganado bovino lechero"
-                class="hero-carousel__image"
-                width="1440"
-                height="380"
-              >
+            <div class="hero-carousel__slide hero-carousel__slide--dark" role="group" aria-roledescription="slide"
+              aria-label="2 de 5: Ganado de leche" data-slide-index="1">
+              <img src="Assets/Home/banner_ganado-leche.png" alt="Ganado bovino lechero" class="hero-carousel__image"
+                width="1440" height="380">
             </div>
 
             <!-- Slide 3: Aves -->
-            <div
-              class="hero-carousel__slide hero-carousel__slide--light"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="3 de 5: Aves"
-              data-slide-index="2"
-            >
-              <img
-                src="Assets/Home/banner_aves.png"
-                alt="Avicultura productiva"
-                class="hero-carousel__image"
-                width="1440"
-                height="380"
-              >
+            <div class="hero-carousel__slide hero-carousel__slide--light" role="group" aria-roledescription="slide"
+              aria-label="3 de 5: Aves" data-slide-index="2">
+              <img src="Assets/Home/banner_aves.png" alt="Avicultura productiva" class="hero-carousel__image"
+                width="1440" height="380">
             </div>
 
             <!-- Slide 4: Ganado de Carne -->
-            <div
-              class="hero-carousel__slide hero-carousel__slide--light"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="4 de 5: Ganado de carne"
-              data-slide-index="3"
-            >
-              <img
-                src="Assets/Home/banner_ganado-carne.png"
-                alt="Ganado bovino de carne"
-                class="hero-carousel__image"
-                width="1440"
-                height="380"
-              >
+            <div class="hero-carousel__slide hero-carousel__slide--light" role="group" aria-roledescription="slide"
+              aria-label="4 de 5: Ganado de carne" data-slide-index="3">
+              <img src="Assets/Home/banner_ganado-carne.png" alt="Ganado bovino de carne" class="hero-carousel__image"
+                width="1440" height="380">
             </div>
 
             <!-- Slide 5: Forrajes -->
-            <div
-              class="hero-carousel__slide hero-carousel__slide--dark"
-              role="group"
-              aria-roledescription="slide"
-              aria-label="5 de 5: Forrajes"
-              data-slide-index="4"
-            >
-              <img
-                src="Assets/Home/banner_forrajes.png"
-                alt="Cultivo de forrajes de alta calidad"
-                class="hero-carousel__image"
-                width="1440"
-                height="380"
-              >
+            <div class="hero-carousel__slide hero-carousel__slide--dark" role="group" aria-roledescription="slide"
+              aria-label="5 de 5: Forrajes" data-slide-index="4">
+              <img src="Assets/Home/banner_forrajes.png" alt="Cultivo de forrajes de alta calidad"
+                class="hero-carousel__image" width="1440" height="380">
             </div>
           </div>
 
@@ -292,69 +175,33 @@
           </div>
 
           <!-- Previous / Next Controls -->
-          <button
-            type="button"
-            class="hero-carousel__arrow hero-carousel__arrow--prev"
-            id="carousel-prev"
-            aria-label="Diapositiva anterior"
-          >
+          <button type="button" class="hero-carousel__arrow hero-carousel__arrow--prev" id="carousel-prev"
+            aria-label="Diapositiva anterior">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
             </svg>
           </button>
-          <button
-            type="button"
-            class="hero-carousel__arrow hero-carousel__arrow--next"
-            id="carousel-next"
-            aria-label="Siguiente diapositiva"
-          >
+          <button type="button" class="hero-carousel__arrow hero-carousel__arrow--next" id="carousel-next"
+            aria-label="Siguiente diapositiva">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
             </svg>
           </button>
 
           <!-- Pagination Dots (5 slides) -->
           <div class="hero-carousel__dots" role="tablist" aria-label="Seleccionar diapositiva">
-            <button
-              type="button"
-              class="hero-carousel__dot is-active"
-              role="tab"
-              aria-selected="true"
-              aria-label="Ir a diapositiva 1: Cerdos"
-              data-slide-to="0"
-            ></button>
-            <button
-              type="button"
-              class="hero-carousel__dot"
-              role="tab"
-              aria-selected="false"
-              aria-label="Ir a diapositiva 2: Ganado de leche"
-              data-slide-to="1"
-            ></button>
-            <button
-              type="button"
-              class="hero-carousel__dot"
-              role="tab"
-              aria-selected="false"
-              aria-label="Ir a diapositiva 3: Aves"
-              data-slide-to="2"
-            ></button>
-            <button
-              type="button"
-              class="hero-carousel__dot"
-              role="tab"
-              aria-selected="false"
-              aria-label="Ir a diapositiva 4: Ganado de carne"
-              data-slide-to="3"
-            ></button>
-            <button
-              type="button"
-              class="hero-carousel__dot"
-              role="tab"
-              aria-selected="false"
-              aria-label="Ir a diapositiva 5: Forrajes"
-              data-slide-to="4"
-            ></button>
+            <button type="button" class="hero-carousel__dot is-active" role="tab" aria-selected="true"
+              aria-label="Ir a diapositiva 1: Cerdos" data-slide-to="0"></button>
+            <button type="button" class="hero-carousel__dot" role="tab" aria-selected="false"
+              aria-label="Ir a diapositiva 2: Ganado de leche" data-slide-to="1"></button>
+            <button type="button" class="hero-carousel__dot" role="tab" aria-selected="false"
+              aria-label="Ir a diapositiva 3: Aves" data-slide-to="2"></button>
+            <button type="button" class="hero-carousel__dot" role="tab" aria-selected="false"
+              aria-label="Ir a diapositiva 4: Ganado de carne" data-slide-to="3"></button>
+            <button type="button" class="hero-carousel__dot" role="tab" aria-selected="false"
+              aria-label="Ir a diapositiva 5: Forrajes" data-slide-to="4"></button>
           </div>
         </div>
       </section>
@@ -363,10 +210,13 @@
       <section class="intro-section" aria-label="Propuesta de valor de synBios">
         <div class="container intro-section__container">
           <p class="intro-section__paragraph">
-            En <strong class="brand-wordmark"><span class="brand-wordmark__syn">syn</span><span class="brand-wordmark__bios">Bios</span></strong> apoyamos la producción de alimentos sanos y seguros desde el campo.
+            En <strong class="brand-wordmark"><span class="brand-wordmark__syn">syn</span><span
+                class="brand-wordmark__bios">Bios</span></strong> apoyamos la producción de alimentos sanos y seguros
+            desde el campo.
           </p>
           <p class="intro-section__paragraph">
-            Tenemos el capital humano y la experiencia con productos confiables y seguros, científicamente probados; y servicios eficaces que te darán un <span class="text-accent">positivo retorno sobre tu inversión.</span>
+            Tenemos el capital humano y la experiencia con productos confiables y seguros, científicamente probados; y
+            servicios eficaces que te darán un <span class="text-accent">positivo retorno sobre tu inversión.</span>
           </p>
         </div>
       </section>
@@ -378,43 +228,23 @@
         <!-- Column 1: Logo & Tagline -->
         <div class="footer__col footer__col--brand">
           <a href="index.html" class="footer__logo-link" aria-label="synBios - Inicio">
-            <img
-              src="Assets/Footer/synBios_horizontal_tagdoslineas_Blanco.png"
-              alt="synBios - Soluciones productivas. Óptimo bienestar animal."
-              class="footer__logo"
-              width="311"
-              height="67"
-            >
+            <img src="Assets/Footer/synBios_horizontal_tagdoslineas_Blanco.png"
+              alt="synBios - Soluciones productivas. Óptimo bienestar animal." class="footer__logo" width="311"
+              height="67">
           </a>
         </div>
 
         <!-- Column 2: Social & Email -->
         <div class="footer__col footer__col--contact">
-          <a
-            href="https://www.linkedin.com/company/synbios-mx/home/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer__social-link"
-            aria-label="LinkedIn de synBios"
-          >
-            <img
-              src="Assets/Footer/In-White.png"
-              alt="LinkedIn"
-              class="footer__icon footer__icon--linkedin"
-              width="20"
-              height="19"
-            >
+          <a href="https://www.linkedin.com/company/synbios-mx/home/" target="_blank" rel="noopener noreferrer"
+            class="footer__social-link" aria-label="LinkedIn de synBios">
+            <img src="Assets/Footer/In-White.png" alt="LinkedIn" class="footer__icon footer__icon--linkedin" width="20"
+              height="19">
           </a>
 
           <a href="mailto:informacion@synbios.com.mx" class="footer__email-link">
-            <img
-              src="Assets/Footer/email icon blanco.png"
-              alt=""
-              class="footer__icon footer__icon--email"
-              width="18"
-              height="18"
-              aria-hidden="true"
-            >
+            <img src="Assets/Footer/email icon blanco.png" alt="" class="footer__icon footer__icon--email" width="18"
+              height="18" aria-hidden="true">
             <span>informacion@synbios.com.mx</span>
           </a>
         </div>
@@ -431,7 +261,9 @@
   <!-- Search Feedback Toast (accessible live region) -->
   <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden></div>
 
-  <!-- Main Script -->
+  <!-- Catalog Data + Main Script -->
+  <script src="js/products-data.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

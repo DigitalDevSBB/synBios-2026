@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha técnica, uso, dosificación y presentaciones de productos synBios.">
+  <title>A-MAX Ultra | synBios</title>
+
+  <!-- Google Fonts: Work Sans (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <div class="site-wrapper">
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="site-header" id="site-header">
+      <div class="container navbar">
+        <!-- Brand Logo -->
+        <a href="index.html" class="navbar__brand" aria-label="synBios - Inicio">
+          <img
+            src="Assets/Navbar/synBios_logo_s.png"
+            alt="synBios"
+            class="navbar__logo"
+            width="853"
+            height="424"
+          >
+        </a>
+
+        <!-- Navigation Menu (Desktop & Mobile Drawer) -->
+        <nav class="navbar__nav" id="primary-nav" aria-label="Navegación principal">
+          <ul class="navbar__menu">
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-especies"
+                data-dropdown-trigger="especies"
+              >
+                <span>Especies</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-especies" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Cargando especies...</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle navbar__link--active"
+                aria-expanded="false"
+                aria-controls="dropdown-productos"
+                data-dropdown-trigger="productos"
+              >
+                <span>Productos</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-productos" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Cargando productos...</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item navbar__item--has-dropdown">
+              <button
+                type="button"
+                class="navbar__link navbar__dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="dropdown-fabricantes"
+                data-dropdown-trigger="fabricantes"
+              >
+                <span>Fabricantes</span>
+                <svg class="navbar__chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="navbar__dropdown" id="dropdown-fabricantes" role="menu">
+                <li role="none"><span class="navbar__dropdown-placeholder">Cargando fabricantes...</span></li>
+              </ul>
+            </li>
+
+            <li class="navbar__item">
+              <a href="contacto.html" class="navbar__link">Contacto</a>
+            </li>
+
+            <li class="navbar__item">
+              <a href="somos.html" class="navbar__link">Somos</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Actions: Expandable Search + Mobile Hamburger -->
+        <div class="navbar__actions">
+          <form class="navbar-search" id="navbar-search" role="search" aria-label="Buscar en el sitio">
+            <button
+              type="button"
+              class="navbar-search__toggle"
+              id="search-toggle"
+              aria-label="Abrir buscador"
+              aria-expanded="false"
+              aria-controls="search-input"
+            >
+              <img
+                src="Assets/Navbar/Busqueda.png"
+                alt=""
+                class="navbar-search__icon"
+                width="28"
+                height="28"
+              >
+            </button>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              class="navbar-search__input"
+              placeholder="Buscar..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+              tabindex="-1"
+            >
+            <button
+              type="button"
+              class="navbar-search__clear"
+              id="search-clear"
+              aria-label="Cerrar buscador"
+              tabindex="-1"
+            >
+              &times;
+            </button>
+          </form>
+
+          <button
+            type="button"
+            class="navbar__hamburger"
+            id="nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Search Bar Tray -->
+      <div class="navbar-search-tray" id="search-tray" aria-hidden="true">
+        <div class="container">
+          <form class="navbar-search-tray__form" id="mobile-search-form" role="search" aria-label="Buscar en el sitio">
+            <img
+              src="Assets/Navbar/Busqueda.png"
+              alt=""
+              class="navbar-search-tray__icon"
+              width="28"
+              height="28"
+            >
+            <input
+              type="search"
+              id="mobile-search-input"
+              name="q"
+              class="navbar-search-tray__input"
+              placeholder="Buscar en synBios..."
+              aria-label="Palabras a buscar"
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              class="navbar-search-tray__close"
+              id="mobile-search-close"
+              aria-label="Cerrar buscador"
+            >
+              &times;
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="site-main product-page" id="main-content" data-product-page>
+      <!-- Top Species Banner + Flush Blue Description Header -->
+      <section class="product-banner" id="product-banner" aria-labelledby="product-banner-desc">
+        <img
+          src="Assets/Productos/Banner%20especies/banner_aves.jpg"
+          alt="Aves"
+          class="product-banner__image"
+          id="product-banner-img"
+        >
+        <div class="product-banner__scrim" aria-hidden="true"></div>
+
+        <div class="container product-canvas__container product-banner__bar-wrap">
+          <header class="product-sheet__banner-bar">
+            <p class="product-sheet__species-tag" id="product-species-tag">Aves</p>
+            <h1 class="product-sheet__headline" id="product-banner-desc">Mejor digestibilidad</h1>
+          </header>
+        </div>
+      </section>
+
+      <!-- Gray Canvas + White Product Sheet (starts flush with banner base) -->
+      <section class="product-canvas" aria-label="Información del producto">
+        <div class="container product-canvas__container">
+          <article class="product-sheet">
+            <!-- White Sheet Content -->
+            <div class="product-sheet__body">
+              <!-- Upper Row: Product Logo (120px) + Description (20px) -->
+              <div class="product-sheet__top">
+                <div class="product-sheet__logo-col">
+                  <img
+                    src="Assets/Productos/Logos%20productos/a-max-logo.png"
+                    alt="A-MAX Ultra"
+                    class="product-sheet__product-logo"
+                    id="product-logo-img"
+                    width="120"
+                    height="66"
+                  >
+                </div>
+                <div class="product-sheet__desc-col">
+                  <p class="product-sheet__description" id="product-description">
+                    <strong>A-Max Ultra</strong> es un prebiótico ultra-concentrado fabricado a base de cultivo de levadura que mejora la digestibilidad de nutrientes en aves.
+                  </p>
+                </div>
+              </div>
+
+              <hr class="product-sheet__divider">
+
+              <!-- Lower Row: Manufacturer Logo (100px) | Conoce más | Uso y Dosificación + Presentaciones -->
+              <div class="product-sheet__bottom">
+                <!-- Col 1: Manufacturer Logo -->
+                <div class="product-sheet__brand-col">
+                  <img
+                    src="Assets/Productos/Logos%20fabricantes/Arm%20%26%20hammer%20logo.png"
+                    alt="Arm &amp; Hammer"
+                    class="product-sheet__brand-logo"
+                    id="manufacturer-logo-img"
+                    width="100"
+                    height="98"
+                  >
+                </div>
+
+                <!-- Col 2: Conoce más (Lead-gated PDF Downloads) -->
+                <div class="product-sheet__know-more">
+                  <div class="product-block__heading">
+                    <img
+                      src="Assets/Productos/Iconos/icono_Conoce%20mas.png"
+                      alt=""
+                      class="product-block__icon"
+                      width="20"
+                      height="20"
+                      aria-hidden="true"
+                    >
+                    <h2 class="product-block__title">Conoce más</h2>
+                  </div>
+
+                  <ul class="product-docs__list" id="product-docs-list">
+                    <li>Hoja de Producto</li>
+                    <li>Hoja de Seguridad</li>
+                    <li>Hoja Técnica</li>
+                  </ul>
+
+                  <button
+                    type="button"
+                    class="product-docs__cta"
+                    id="open-lead-modal"
+                  >
+                    Descarga aquí
+                  </button>
+
+                  <p class="product-docs__status" id="product-docs-status" hidden>
+                    Documentos desbloqueados. Haz clic en cualquiera para descargar.
+                  </p>
+                </div>
+
+                <!-- Col 3: Uso y Dosificación + Presentaciones -->
+                <div class="product-sheet__specs">
+                  <div class="product-block">
+                    <div class="product-block__heading">
+                      <img
+                        src="Assets/Productos/Iconos/icono_Uso%20y%20Dosificacion.png"
+                        alt=""
+                        class="product-block__icon"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                      >
+                      <h2 class="product-block__title">Uso y Dosificación</h2>
+                    </div>
+
+                    <div class="dosage-table-wrap">
+                      <table class="dosage-table" aria-label="Tabla de uso y dosificación">
+                        <thead>
+                          <tr>
+                            <th scope="col">Especie</th>
+                            <th scope="col" id="dosage-unit-header">kg/ton</th>
+                          </tr>
+                        </thead>
+                        <tbody id="dosage-table-body">
+                          <tr>
+                            <td>Pollo de engorda</td>
+                            <td>0.75</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="product-block product-block--presentations">
+                    <div class="product-block__heading">
+                      <img
+                        src="Assets/Productos/Iconos/icono_Presentacion.png"
+                        alt=""
+                        class="product-block__icon"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                      >
+                      <h2 class="product-block__title">Presentaciones</h2>
+                    </div>
+                    <p class="product-presentations__text" id="product-presentations">Saco de 25 kg</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sibling Species Switcher for same product -->
+              <nav class="product-species-nav" id="product-species-nav" aria-label="Otras especies para este producto">
+                <span class="product-species-nav__label" id="product-species-nav-label">
+                  Ver A-MAX Ultra por especie:
+                </span>
+                <div class="product-species-nav__list" id="product-species-links"></div>
+              </nav>
+            </div>
+          </article>
+
+          <!-- Circular orange Back-to-Top button -->
+          <div class="product-canvas__back-top">
+            <button
+              type="button"
+              class="back-to-top"
+              id="back-to-top"
+              aria-label="Volver al inicio de la página"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 15L12 9L18 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== LEAD CAPTURE MODAL (CONOCE MÁS) ==================== -->
+    <div
+      class="lead-modal"
+      id="lead-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lead-modal-title"
+      hidden
+    >
+      <div class="lead-modal__backdrop" data-close-lead-modal></div>
+      <div class="lead-modal__dialog">
+        <div class="lead-modal__header">
+          <div>
+            <p class="lead-modal__eyebrow" id="lead-modal-product-context">A-MAX Ultra · Aves</p>
+            <h2 class="lead-modal__title" id="lead-modal-title">Descarga la documentación técnica</h2>
+          </div>
+          <button
+            type="button"
+            class="lead-modal__close"
+            id="lead-modal-close"
+            aria-label="Cerrar ventana"
+            data-close-lead-modal
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Step 1: Lead Capture Form -->
+        <div class="lead-modal__body" id="lead-form-view">
+          <p class="lead-modal__intro">
+            Déjanos tus datos básicos para habilitar la descarga inmediata de las hojas técnicas y brindarte seguimiento personalizado.
+          </p>
+
+          <form
+            class="lead-form"
+            id="lead-capture-form"
+            novalidate
+            data-recipient="informacion@synbios.com.mx"
+          >
+            <div class="form-group">
+              <label class="form-label" for="lead-email">Email *</label>
+              <input
+                type="email"
+                id="lead-email"
+                name="email"
+                class="form-control"
+                placeholder="nombre@empresa.com"
+                required
+                autocomplete="email"
+              >
+              <span class="form-error" id="error-lead-email" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lead-role">Perfil *</label>
+              <div class="form-select-wrap">
+                <select id="lead-role" name="perfil" class="form-control form-select" required>
+                  <option value="" disabled selected>Selecciona tu perfil</option>
+                  <option value="Productor pecuario / Propietario">Productor pecuario / Propietario</option>
+                  <option value="Médico Veterinario / Nutriólogo">Médico Veterinario / Nutriólogo</option>
+                  <option value="Planta de alimentos / Premezclas">Planta de alimentos / Premezclas</option>
+                  <option value="Distribuidor">Distribuidor</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <span class="form-error" id="error-lead-role" role="alert"></span>
+            </div>
+
+            <div class="lead-form__actions">
+              <button type="submit" class="btn btn--primary lead-form__submit" id="lead-submit">
+                Desbloquear descargas
+              </button>
+              <p class="lead-form__legal">
+                Al continuar aceptas nuestro <a href="aviso-de-privacidad.html" target="_blank" rel="noopener noreferrer" class="legal-link">Aviso de Privacidad</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Unlocked PDFs View -->
+        <div class="lead-modal__body" id="lead-downloads-view" hidden>
+          <p class="lead-modal__success-msg" id="lead-success-msg">
+            ¡Gracias! Tus datos fueron registrados. Ya puedes descargar la documentación disponible de <strong id="lead-unlocked-product">A-MAX Ultra</strong>:
+          </p>
+
+          <ul class="lead-downloads__list" id="lead-downloads-list"></ul>
+
+          <div class="lead-downloads__footer">
+            <button type="button" class="btn btn--primary" data-close-lead-modal>
+              Listo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container footer__grid">
+        <!-- Column 1: Logo & Tagline -->
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__logo-link" aria-label="synBios - Inicio">
+            <img
+              src="Assets/Footer/synBios_horizontal_tagdoslineas_Blanco.png"
+              alt="synBios - Soluciones productivas. Óptimo bienestar animal."
+              class="footer__logo"
+              width="311"
+              height="67"
+            >
+          </a>
+        </div>
+
+        <!-- Column 2: Social & Email -->
+        <div class="footer__col footer__col--contact">
+          <a
+            href="https://www.linkedin.com/company/synbios-mx/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+            aria-label="LinkedIn de synBios"
+          >
+            <img
+              src="Assets/Footer/In-White.png"
+              alt="LinkedIn"
+              class="footer__icon footer__icon--linkedin"
+              width="20"
+              height="19"
+            >
+          </a>
+
+          <a href="mailto:informacion@synbios.com.mx" class="footer__email-link">
+            <img
+              src="Assets/Footer/email icon blanco.png"
+              alt=""
+              class="footer__icon footer__icon--email"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
+            <span>informacion@synbios.com.mx</span>
+          </a>
+        </div>
+
+        <!-- Column 3: Legal & Copyright -->
+        <div class="footer__col footer__col--legal">
+          <a href="aviso-de-privacidad.html" class="footer__legal-link">Aviso de Privacidad</a>
+          <p class="footer__copyright">Copyright &copy; synBios 2026</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Search Feedback Toast -->
+  <div class="search-feedback" id="search-feedback" role="status" aria-live="polite" hidden></div>
+
+  <!-- Catalog Data + Main Script -->
+  <script src="js/products-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

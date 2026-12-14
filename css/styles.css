@@ -160,6 +160,10 @@ ol {
   align-items: stretch;
 }
 
+.navbar__item--has-dropdown {
+  position: static;
+}
+
 .navbar__link {
   position: relative;
   z-index: 1;
@@ -223,19 +227,19 @@ ol {
   transform: rotate(180deg);
 }
 
-/* Dropdown Menu (sharp corners per Design System, flush under full-height tab) */
+/* 3-Column Cascading Mega-Menu (matches Especies / Productos / Fabricantes reference) */
 .navbar__dropdown {
   position: absolute;
   top: 100%;
-  left: 0;
-  min-width: 210px;
+  left: 50%;
+  width: min(780px, calc(100vw - 48px));
   background-color: var(--color-surface-white);
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid rgba(0, 62, 130, 0.16);
   border-top: 2px solid var(--color-primary);
-  padding: 8px 0;
+  padding: 26px 32px 30px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(6px);
+  transform: translateX(-50%) translateY(6px);
   transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
   z-index: 120;
 }
@@ -243,22 +247,118 @@ ol {
 .navbar__item.is-open > .navbar__dropdown {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateX(-50%) translateY(0);
 }
 
-.navbar__dropdown a {
-  display: block;
-  padding: 10px 18px;
-  font-size: 14px;
+.megamenu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  min-height: 220px;
+}
+
+.megamenu__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 18px;
+}
+
+.megamenu__col + .megamenu__col {
+  border-left: 2px solid #537aa4;
+  padding-left: 18px;
+}
+
+.megamenu__col:last-child {
+  padding-right: 0;
+}
+
+.megamenu__col-label {
+  display: none;
+}
+
+.megamenu__item,
+.megamenu__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #181818;
+  font-size: 15px;
   font-weight: 400;
-  color: var(--color-ink);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: color 240ms ease;
 }
 
-.navbar__dropdown a:hover,
-.navbar__dropdown a:focus-visible {
-  background-color: rgba(0, 62, 130, 0.06);
-  color: var(--color-primary);
+/* Blue rectangle highlight transitioning from 100% transparent to 0% transparent (solid #003e82) */
+.megamenu__item::before,
+.megamenu__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-primary);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+/* Subtle right chevron on Col 1 & Col 2 cascading items (matching reference) */
+.megamenu__item::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.75;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.megamenu__item:hover,
+.megamenu__item:focus-visible,
+.megamenu__item.is-selected,
+.megamenu__link:hover,
+.megamenu__link:focus-visible,
+.megamenu__link.is-current {
+  color: var(--color-on-surface);
+}
+
+.megamenu__item:hover::before,
+.megamenu__item:focus-visible::before,
+.megamenu__item.is-selected::before,
+.megamenu__link:hover::before,
+.megamenu__link:focus-visible::before,
+.megamenu__link.is-current::before {
+  opacity: 1;
+}
+
+.megamenu__item:hover::after,
+.megamenu__item.is-selected::after {
+  opacity: 1;
+  transform: translateX(2px) rotate(45deg);
+}
+
+.megamenu__item.is-selected,
+.megamenu__link.is-current {
+  font-weight: 500;
+}
+
+.megamenu__empty {
+  display: block;
+  padding: 9px 14px;
+  font-size: 14px;
+  color: #666666;
+  font-style: italic;
 }
 
 .navbar__dropdown-placeholder {
@@ -938,7 +1038,7 @@ ol {
   padding: 0;
   border: 2px solid var(--color-secondary);
   border-radius: 50%;
-  background-color: var(--color-surface-white);
+  background-color: transparent;
   color: var(--color-secondary);
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
@@ -1705,6 +1805,572 @@ ol {
 }
 
 /* ==========================================================================
+   Product Detail Page (Template matching product reference)
+   ========================================================================== */
+
+.product-page {
+  background-color: var(--color-surface-gray);
+}
+
+.product-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 480px;
+  background: linear-gradient(115deg, #003e82 0%, #1b5ea5 60%, #4b7fb4 100%);
+  overflow: hidden;
+}
+
+.product-banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.product-banner__image.is-hidden {
+  display: none;
+}
+
+.product-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  pointer-events: none;
+}
+
+.product-banner__bar-wrap {
+  position: relative;
+  z-index: 5;
+}
+
+.product-canvas {
+  background-color: var(--color-surface-gray);
+  padding-bottom: 56px;
+}
+
+.product-canvas__container {
+  position: relative;
+  max-width: 1060px;
+}
+
+/* White sheet aligned flush with the bottom of the species banner & blue bar */
+.product-sheet {
+  position: relative;
+  z-index: 5;
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: var(--color-surface-white);
+}
+
+.product-sheet__banner-bar {
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  text-align: center;
+  padding: 24px 36px 30px;
+}
+
+.product-sheet__species-tag {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.product-sheet__headline {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-on-surface);
+  animation: heroTitleReveal 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-sheet__body {
+  --product-logo-col: 160px;
+  --product-col-gap: 36px;
+  padding: 48px 56px 40px;
+}
+
+/* Upper Row: Product Logo (120px) + Description (20px) */
+.product-sheet__top {
+  display: grid;
+  grid-template-columns: var(--product-logo-col) 1fr;
+  gap: var(--product-col-gap);
+  align-items: center;
+}
+
+.product-sheet__logo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-sheet__product-logo {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-sheet__description {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.product-sheet__description strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.product-sheet__divider {
+  border: none;
+  border-top: 1px solid #d4d4d4;
+  margin: 40px 0 36px;
+}
+
+/* Lower Row: Manufacturer Logo (100px) | Conoce más | Uso y Dosificación + Presentaciones */
+.product-sheet__bottom {
+  display: grid;
+  grid-template-columns: var(--product-logo-col) 0.95fr 1.25fr;
+  gap: var(--product-col-gap);
+  align-items: start;
+}
+
+.product-sheet__brand-col {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.product-sheet__brand-logo {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-block__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.product-block__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.product-block__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-secondary);
+}
+
+/* Conoce más list & CTA */
+.product-docs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding-left: 30px;
+}
+
+.product-docs__list li {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-primary);
+}
+
+.product-docs__item-trigger {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.product-docs__item-trigger:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.product-docs__download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+
+.product-docs__download-link:hover {
+  color: var(--color-secondary);
+}
+
+.product-docs__cta {
+  margin-left: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.product-docs__cta:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.product-docs__status {
+  margin: 12px 0 0 30px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+/* Uso y Dosificación Table */
+.dosage-table-wrap {
+  padding-left: 30px;
+}
+
+.dosage-table {
+  width: 100%;
+  max-width: 320px;
+  border-collapse: collapse;
+  font-size: 13px;
+  border: 1px solid #8a8a8a;
+}
+
+.dosage-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  font-weight: 700;
+  padding: 7px 12px;
+  text-align: left;
+  border: 1px solid var(--color-primary);
+}
+
+.dosage-table thead th:last-child,
+.dosage-table tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dosage-table tbody td {
+  padding: 7px 12px;
+  color: var(--color-ink);
+  border: 1px solid #999999;
+  background-color: var(--color-surface-white);
+}
+
+/* Presentaciones */
+.product-block--presentations {
+  margin-top: 26px;
+}
+
+.product-presentations__text {
+  margin: 0;
+  padding-left: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Species Switcher Bar */
+.product-species-nav {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid #e4e4e4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-species-nav__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.product-species-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.product-species-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid rgba(0, 62, 130, 0.28);
+  background-color: var(--color-surface-white);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.product-species-chip:hover {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.product-species-chip.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+/* Back-to-top button outside sheet on lower right */
+.product-canvas__back-top {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+}
+
+/* ==========================================================================
+   Lead Capture Modal (Conoce más)
+   ========================================================================== */
+
+.lead-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lead-modal[hidden] {
+  display: none;
+}
+
+.lead-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 32, 70, 0.62);
+}
+
+.lead-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-primary);
+}
+
+.lead-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 26px;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+.lead-modal__eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lead-modal__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-on-surface);
+}
+
+.lead-modal__close {
+  border: none;
+  background: transparent;
+  color: var(--color-on-surface);
+  font-size: 28px;
+  line-height: 1;
+  padding: 0 4px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+}
+
+.lead-modal__close:hover {
+  opacity: 1;
+}
+
+.lead-modal__body {
+  padding: 24px 26px 28px;
+}
+
+.lead-modal__intro {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.lead-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.lead-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.lead-form__actions {
+  margin-top: 4px;
+}
+
+.lead-form__submit {
+  width: 100%;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lead-form__legal {
+  margin: 12px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+/* Unlocked Downloads List inside Modal */
+.lead-modal__success-msg {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--color-secondary);
+  background-color: rgba(255, 81, 0, 0.08);
+  color: var(--color-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lead-downloads__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.lead-downloads__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: #f8f8f7;
+}
+
+.lead-downloads__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lead-downloads__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.lead-downloads__file {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.lead-downloads__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.lead-downloads__btn:hover {
+  background-color: var(--color-secondary);
+}
+
+.lead-downloads__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
    Search Feedback Toast
    ========================================================================== */
 
@@ -1921,6 +2587,42 @@ ol {
     margin-right: 30px;
   }
 
+  /* Product Page Tablet */
+  .product-banner {
+    height: 340px;
+  }
+
+  .product-sheet__headline {
+    font-size: 30px;
+  }
+
+  .product-sheet__body {
+    --product-logo-col: 132px;
+    --product-col-gap: 24px;
+    padding: 36px 32px 32px;
+  }
+
+  .product-sheet__top {
+    grid-template-columns: var(--product-logo-col) 1fr;
+    gap: var(--product-col-gap);
+  }
+
+  .product-sheet__description {
+    font-size: 18px;
+  }
+
+  .product-sheet__bottom {
+    grid-template-columns: var(--product-logo-col) 1fr 1.15fr;
+    gap: var(--product-col-gap);
+  }
+
+  .product-canvas__back-top {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
   /* Footer Tablet */
   .site-footer {
     padding: 36px 0 40px;
@@ -2027,12 +2729,14 @@ ol {
     color: var(--color-on-surface);
   }
 
-  /* Accordion dropdown inside mobile menu */
+  /* Accordion 3-step mega-menu inside mobile drawer */
   .navbar__dropdown {
     position: static;
+    left: auto;
+    width: 100%;
     min-width: 0;
     border: none;
-    background-color: rgba(0, 62, 130, 0.04);
+    background-color: var(--color-surface-white);
     padding: 0;
     max-height: 0;
     overflow: hidden;
@@ -2043,14 +2747,43 @@ ol {
   }
 
   .navbar__item.is-open > .navbar__dropdown {
-    max-height: 360px;
-    padding: 6px 0;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding: 14px 14px 16px;
+    transform: none;
   }
 
-  .navbar__dropdown a,
-  .navbar__dropdown-placeholder {
-    padding: 10px 16px;
-    font-size: 14px;
+  .megamenu__grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 14px;
+  }
+
+  .megamenu__col {
+    padding-right: 0;
+  }
+
+  .megamenu__col + .megamenu__col {
+    border-left: none;
+    border-top: 1.5px solid #537aa4;
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .megamenu__col-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .megamenu__item,
+  .megamenu__link {
+    padding: 9px 12px;
+    font-size: 15px;
   }
 
   /* Hero Mobile */
@@ -2332,6 +3065,94 @@ ol {
 
   .timeline-item__logo-divider {
     margin: -4px 0;
+  }
+
+  /* Product Page Mobile */
+  .product-banner {
+    height: 240px;
+  }
+
+  .product-canvas {
+    padding-bottom: 36px;
+  }
+
+  .product-sheet__banner-bar {
+    padding: 20px 20px 24px;
+  }
+
+  .product-sheet__headline {
+    font-size: 24px;
+  }
+
+  .product-sheet__body {
+    padding: 28px 20px 26px;
+  }
+
+  .product-sheet__top {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: start;
+  }
+
+  .product-sheet__logo-col {
+    justify-content: flex-start;
+  }
+
+  .product-sheet__description {
+    font-size: 17px;
+  }
+
+  .product-sheet__divider {
+    margin: 26px 0;
+  }
+
+  .product-sheet__bottom {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-sheet__brand-col {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .product-docs__list,
+  .product-docs__status,
+  .dosage-table-wrap,
+  .product-presentations__text {
+    padding-left: 0;
+    margin-left: 0;
+  }
+
+  .product-docs__cta {
+    margin-left: 0;
+  }
+
+  .dosage-table {
+    max-width: none;
+  }
+
+  .lead-modal {
+    padding: 12px;
+  }
+
+  .lead-modal__header,
+  .lead-modal__body {
+    padding-inline: 18px;
+  }
+
+  .lead-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-downloads__item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lead-downloads__btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* Footer Mobile (stacked vertically with clean horizontal dividers) */

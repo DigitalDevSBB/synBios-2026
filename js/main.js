@@ -89,6 +89,13 @@
       }
     };
 
+    function normalizeText(value) {
+      return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
     function handleSearchSubmit(query) {
       const trimmed = query.trim();
       if (!trimmed) return;
@@ -98,7 +105,22 @@
         new CustomEvent('synbios:search', { detail: { query: trimmed } })
       );
 
-      showFeedback(`Buscando "${trimmed}" en synBios...`);
+      if (window.SYNBIOS_CATALOG && Array.isArray(window.SYNBIOS_CATALOG.products)) {
+        const needle = normalizeText(trimmed);
+        const match = window.SYNBIOS_CATALOG.products.find((item) => {
+          const haystack = normalizeText(
+            `${item.producto} ${item.especie_pagina} ${item.tipo_producto} ${item.fabricante} ${item.descripcion_banner} ${item.descripcion_resto}`
+          );
+          return haystack.includes(needle);
+        });
+
+        if (match) {
+          window.location.href = `producto.html?id=${encodeURIComponent(match.id_slug)}`;
+          return;
+        }
+      }
+
+      showFeedback(`No encontramos resultados para "${trimmed}" en el catálogo actual.`);
     }
 
     searchToggle.addEventListener('click', (event) => {
@@ -214,9 +236,11 @@
     }
 
     navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        setActiveLink(link);
-      });
+      if (link.tagName === 'A') {
+        link.addEventListener('click', () => {
+          setActiveLink(link);
+        });
+      }
     });
 
     function closeAllDropdowns(exceptItem = null) {
@@ -256,12 +280,16 @@
 
     dropdownItems.forEach((item) => {
       const trigger = item.querySelector('.navbar__dropdown-toggle');
+      const dropdown = item.querySelector('.navbar__dropdown');
       if (!trigger) return;
 
       trigger.addEventListener('click', (event) => {
         event.stopPropagation();
         const isOpen = item.classList.contains('is-open');
         closeAllDropdowns(item);
+        if (!isOpen && dropdown && typeof dropdown._resetMegaMenu === 'function') {
+          dropdown._resetMegaMenu();
+        }
         item.classList.toggle('is-open', !isOpen);
         trigger.setAttribute('aria-expanded', String(!isOpen));
       });
@@ -782,9 +810,685 @@
   }
 
   /* ========================================================================
+     9. 3-Column Cascading Mega-Menus (Especies, Productos, Fabricantes)
+     ======================================================================== */
+  function initCatalogMenus() {
+    if (!window.SYNBIOS_CATALOG || !Array.isArray(window.SYNBIOS_CATALOG.products)) {
+      return;
+    }
+
+    const { products, MENU_MASTER } = window.SYNBIOS_CATALOG;
+    const currentSlug = new URLSearchParams(window.location.search).get('id') || '';
+    const currentProduct = currentSlug
+      ? products.find((item) => item.id_slug === currentSlug) || null
+      : null;
+
+    function buildThreeColMegaMenu(container, config) {
+      if (!container) return;
+
+      const col1Items = config.getCol1Items();
+      let selected1 = '';
+      let selected2 = '';
+
+      container.innerHTML = '';
+      const wrapperLi = document.createElement('li');
+      wrapperLi.setAttribute('role', 'none');
+
+      const grid = document.createElement('div');
+      grid.className = 'megamenu__grid';
+
+      const col1 = document.createElement('div');
+      col1.className = 'megamenu__col';
+      const col2 = document.createElement('div');
+      col2.className = 'megamenu__col';
+      const col3 = document.createElement('div');
+      col3.className = 'megamenu__col';
+
+      grid.appendChild(col1);
+      grid.appendChild(col2);
+      grid.appendChild(col3);
+      wrapperLi.appendChild(grid);
+      container.appendChild(wrapperLi);
+
+      function addColLabel(colEl, text) {
+        const label = document.createElement('span');
+        label.className = 'megamenu__col-label';
+        label.textContent = text;
+        colEl.appendChild(label);
+      }
+
+      function renderCol3() {
+        col3.innerHTML = '';
+        addColLabel(col3, config.colLabels[2]);
+
+        if (!selected1 || !selected2) return;
+
+        const links = config.getCol3Links(selected1, selected2);
+        if (links.length === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'megamenu__empty';
+          empty.textContent = 'Próximamente';
+          col3.appendChild(empty);
+          return;
+        }
+
+        links.forEach((linkInfo) => {
+          const a = document.createElement('a');
+          a.setAttribute('role', 'menuitem');
+          a.className = 'megamenu__link';
+          a.href = linkInfo.href;
+          a.textContent = linkInfo.label;
+          col3.appendChild(a);
+        });
+      }
+
+      function renderCol2() {
+        col2.innerHTML = '';
+        addColLabel(col2, config.colLabels[1]);
+
+        if (!selected1) {
+          selected2 = '';
+          renderCol3();
+          return;
+        }
+
+        const col2Items = config.getCol2Items(selected1);
+        if (col2Items.length === 0) {
+          selected2 = '';
+          const empty = document.createElement('span');
+          empty.className = 'megamenu__empty';
+          empty.textContent = 'Próximamente';
+          col2.appendChild(empty);
+          renderCol3();
+          return;
+        }
+
+        col2Items.forEach((value) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'megamenu__item';
+          btn.textContent = value;
+          if (value === selected2) btn.classList.add('is-selected');
+
+          const selectCol2 = (event) => {
+            if (event) event.stopPropagation();
+            if (selected2 === value) return;
+            selected2 = value;
+            col2.querySelectorAll('.megamenu__item').forEach((el) => {
+              el.classList.toggle('is-selected', el.textContent === selected2);
+            });
+            renderCol3();
+          };
+
+          btn.addEventListener('click', selectCol2);
+          btn.addEventListener('mouseenter', () => {
+            if (window.innerWidth > BREAKPOINT_MOBILE) selectCol2();
+          });
+          btn.addEventListener('focus', selectCol2);
+
+          col2.appendChild(btn);
+        });
+
+        renderCol3();
+      }
+
+      function renderCol1() {
+        col1.innerHTML = '';
+        addColLabel(col1, config.colLabels[0]);
+
+        col1Items.forEach((value) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'megamenu__item';
+          btn.textContent = value;
+          if (value === selected1) btn.classList.add('is-selected');
+
+          const selectCol1 = (event) => {
+            if (event) event.stopPropagation();
+            if (selected1 === value) return;
+            selected1 = value;
+            selected2 = '';
+            col1.querySelectorAll('.megamenu__item').forEach((el) => {
+              el.classList.toggle('is-selected', el.textContent === selected1);
+            });
+            renderCol2();
+          };
+
+          btn.addEventListener('click', selectCol1);
+          btn.addEventListener('mouseenter', () => {
+            if (window.innerWidth > BREAKPOINT_MOBILE) selectCol1();
+          });
+          btn.addEventListener('focus', selectCol1);
+
+          col1.appendChild(btn);
+        });
+
+        renderCol2();
+      }
+
+      container._resetMegaMenu = () => {
+        selected1 = '';
+        selected2 = '';
+        renderCol1();
+      };
+
+      renderCol1();
+    }
+
+    // Helper: merge master order with any additional values found in catalog rows
+    function mergeOrdered(masterList, dynamicValues) {
+      const seen = new Set(masterList);
+      const merged = [...masterList];
+      dynamicValues.forEach((v) => {
+        if (v && !seen.has(v)) {
+          seen.add(v);
+          merged.push(v);
+        }
+      });
+      return merged;
+    }
+
+    const getSpeciesGroup = (p) => p.grupo_especie || p.especie_pagina;
+
+    // 1. Especies Mega-Menu: Especies (grupo) -> Subespecies -> Productos
+    buildThreeColMegaMenu(document.getElementById('dropdown-especies'), {
+      colLabels: ['Especies', 'Subespecies', 'Productos'],
+      defaultCol1: currentProduct ? getSpeciesGroup(currentProduct) : 'Aves',
+      getCol1Items() {
+        return mergeOrdered(
+          MENU_MASTER.especies,
+          products.map(getSpeciesGroup)
+        );
+      },
+      getCol2Items(selectedGroup) {
+        const subSet = new Set();
+        products
+          .filter((p) => getSpeciesGroup(p) === selectedGroup)
+          .forEach((p) => {
+            const subs =
+              Array.isArray(p.subespecies) && p.subespecies.length > 0
+                ? p.subespecies
+                : [p.especie_pagina];
+            subs.forEach((s) => subSet.add(s));
+          });
+        return Array.from(subSet);
+      },
+      getCol3Links(selectedGroup, selectedSub) {
+        const seen = new Set();
+        return products
+          .filter((p) => {
+            if (getSpeciesGroup(p) !== selectedGroup) return false;
+            const subs =
+              Array.isArray(p.subespecies) && p.subespecies.length > 0
+                ? p.subespecies
+                : [p.especie_pagina];
+            return subs.includes(selectedSub);
+          })
+          .filter((p) => {
+            if (seen.has(p.id_slug)) return false;
+            seen.add(p.id_slug);
+            return true;
+          })
+          .map((p) => ({
+            label: p.producto,
+            href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
+            slug: p.id_slug,
+          }));
+      },
+    });
+
+    // 2. Productos Mega-Menu: Categoría (Tipo_producto) -> Especies -> Productos
+    buildThreeColMegaMenu(document.getElementById('dropdown-productos'), {
+      colLabels: ['Categorías', 'Especies', 'Productos'],
+      defaultCol1: currentProduct ? currentProduct.tipo_producto : 'Prebióticos',
+      getCol1Items() {
+        return mergeOrdered(
+          MENU_MASTER.tipos_producto,
+          products.map((p) => p.tipo_producto)
+        );
+      },
+      getCol2Items(selectedType) {
+        const matchingGroups = new Set(
+          products
+            .filter((p) => p.tipo_producto === selectedType)
+            .map(getSpeciesGroup)
+        );
+        return mergeOrdered(
+          MENU_MASTER.especies,
+          Array.from(matchingGroups)
+        ).filter((sp) => matchingGroups.has(sp));
+      },
+      getCol3Links(selectedType, selectedGroup) {
+        const matches = products.filter(
+          (p) =>
+            p.tipo_producto === selectedType && getSpeciesGroup(p) === selectedGroup
+        );
+        const countsByProduct = new Map();
+        matches.forEach((p) => {
+          countsByProduct.set(p.producto, (countsByProduct.get(p.producto) || 0) + 1);
+        });
+        return matches.map((p) => ({
+          label:
+            countsByProduct.get(p.producto) > 1
+              ? `${p.producto} (${p.especie_pagina})`
+              : p.producto,
+          href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
+          slug: p.id_slug,
+        }));
+      },
+    });
+
+    // 3. Fabricantes Mega-Menu: Fabricantes -> Productos -> Especies
+    buildThreeColMegaMenu(document.getElementById('dropdown-fabricantes'), {
+      colLabels: ['Fabricantes', 'Productos', 'Especies'],
+      defaultCol1: currentProduct ? currentProduct.fabricante : 'Arm & Hammer',
+      getCol1Items() {
+        return mergeOrdered(
+          MENU_MASTER.fabricantes,
+          products.map((p) => p.fabricante)
+        );
+      },
+      getCol2Items(selectedBrand) {
+        const prodSet = new Set();
+        products
+          .filter((p) => p.fabricante === selectedBrand)
+          .forEach((p) => prodSet.add(p.producto));
+        return Array.from(prodSet);
+      },
+      getCol3Links(selectedBrand, selectedProduct) {
+        return products
+          .filter(
+            (p) =>
+              p.fabricante === selectedBrand && p.producto === selectedProduct
+          )
+          .map((p) => ({
+            label: p.especie_pagina,
+            href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
+            slug: p.id_slug,
+          }));
+      },
+    });
+  }
+
+  /* ========================================================================
+     10. Product Detail Page Renderer & Lead-Gated Downloads (Conoce más)
+     ======================================================================== */
+  function initProductPage() {
+    const productPageRoot = document.querySelector('[data-product-page]');
+    if (!productPageRoot || !window.SYNBIOS_CATALOG) return;
+
+    const LEAD_STORAGE_KEY = 'synbios_lead_unlocked_v1';
+    const params = new URLSearchParams(window.location.search);
+    const requestedSlug = params.get('id') || 'a-max-ultra-aves';
+    const product = window.SYNBIOS_CATALOG.getBySlug(requestedSlug);
+
+    if (!product) return;
+
+    // Update page title & meta description
+    document.title = `${product.producto} - ${product.especie_pagina} | synBios`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `${product.descripcion_lead}${product.descripcion_resto}`
+      );
+    }
+
+    // 1. Species Banner with graceful fallback chain
+    const bannerImg = document.getElementById('product-banner-img');
+    if (bannerImg) {
+      bannerImg.alt = `${product.producto} para ${product.especie_pagina}`;
+      bannerImg.classList.remove('is-hidden');
+
+      let triedFallback = false;
+      bannerImg.onerror = () => {
+        if (!triedFallback && product.banner_fallback) {
+          triedFallback = true;
+          bannerImg.src = product.banner_fallback;
+        } else {
+          bannerImg.classList.add('is-hidden');
+        }
+      };
+
+      bannerImg.src = product.banner_especie;
+    }
+
+    // 2. Blue Banner Header
+    const speciesTagEl = document.getElementById('product-species-tag');
+    const bannerDescEl = document.getElementById('product-banner-desc');
+    if (speciesTagEl) speciesTagEl.textContent = product.especie_pagina;
+    if (bannerDescEl) bannerDescEl.textContent = product.descripcion_banner;
+
+    // 3. Product Logo & Description
+    const productLogoEl = document.getElementById('product-logo-img');
+    const productDescEl = document.getElementById('product-description');
+    if (productLogoEl) {
+      productLogoEl.src = product.logo_producto;
+      productLogoEl.alt = product.producto;
+    }
+    if (productDescEl) {
+      productDescEl.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = product.descripcion_lead;
+      productDescEl.appendChild(strong);
+      productDescEl.appendChild(document.createTextNode(product.descripcion_resto));
+    }
+
+    // 4. Manufacturer Logo
+    const manufacturerLogoEl = document.getElementById('manufacturer-logo-img');
+    if (manufacturerLogoEl) {
+      manufacturerLogoEl.src = product.logo_fabricante;
+      manufacturerLogoEl.alt = product.fabricante;
+    }
+
+    // 5. Uso y Dosificación Table
+    const unitHeaderEl = document.getElementById('dosage-unit-header');
+    const tableBodyEl = document.getElementById('dosage-table-body');
+    if (unitHeaderEl) unitHeaderEl.textContent = product.unidad_dosificacion;
+    if (tableBodyEl) {
+      tableBodyEl.innerHTML = '';
+      product.uso_dosificacion.forEach((row) => {
+        const tr = document.createElement('tr');
+        const tdSpecies = document.createElement('td');
+        tdSpecies.textContent = row.especie;
+        const tdDose = document.createElement('td');
+        tdDose.textContent = row.dosis;
+        tr.appendChild(tdSpecies);
+        tr.appendChild(tdDose);
+        tableBodyEl.appendChild(tr);
+      });
+    }
+
+    // 6. Presentaciones
+    const presentationsEl = document.getElementById('product-presentations');
+    if (presentationsEl) presentationsEl.textContent = product.presentaciones;
+
+    // 7. Sibling Species Switcher
+    const speciesNav = document.getElementById('product-species-nav');
+    const speciesNavLabel = document.getElementById('product-species-nav-label');
+    const speciesLinksWrap = document.getElementById('product-species-links');
+    const siblings = window.SYNBIOS_CATALOG.getSiblingSpecies(product.producto);
+
+    if (speciesNav && speciesLinksWrap) {
+      if (siblings.length <= 1) {
+        speciesNav.hidden = true;
+      } else {
+        if (speciesNavLabel) {
+          speciesNavLabel.textContent = `Ver ${product.producto} por especie:`;
+        }
+        speciesLinksWrap.innerHTML = '';
+        siblings.forEach((item) => {
+          const a = document.createElement('a');
+          a.href = `producto.html?id=${encodeURIComponent(item.id_slug)}`;
+          a.className = 'product-species-chip';
+          a.textContent = item.especie_pagina;
+          if (item.id_slug === product.id_slug) {
+            a.classList.add('is-active');
+            a.setAttribute('aria-current', 'page');
+          }
+          speciesLinksWrap.appendChild(a);
+        });
+      }
+    }
+
+    // 8. Conoce más: Lead Capture Modal + Gated PDF Downloads
+    const docsListEl = document.getElementById('product-docs-list');
+    const openModalBtn = document.getElementById('open-lead-modal');
+    const docsStatusEl = document.getElementById('product-docs-status');
+
+    const modalEl = document.getElementById('lead-modal');
+    const modalContextEl = document.getElementById('lead-modal-product-context');
+    const modalFormView = document.getElementById('lead-form-view');
+    const modalDownloadsView = document.getElementById('lead-downloads-view');
+    const modalDownloadsList = document.getElementById('lead-downloads-list');
+    const modalUnlockedProd = document.getElementById('lead-unlocked-product');
+    const leadForm = document.getElementById('lead-capture-form');
+    const leadSubmitBtn = document.getElementById('lead-submit');
+
+    function isLeadUnlocked() {
+      try {
+        return Boolean(window.localStorage.getItem(LEAD_STORAGE_KEY));
+      } catch (_err) {
+        return false;
+      }
+    }
+
+    function markLeadUnlocked(leadData) {
+      try {
+        window.localStorage.setItem(
+          LEAD_STORAGE_KEY,
+          JSON.stringify({
+            email: leadData.email,
+            perfil: leadData.perfil,
+            unlockedAt: new Date().toISOString(),
+          })
+        );
+      } catch (_err) {
+        // Ignore storage errors in private browsing modes
+      }
+    }
+
+    function renderInlineDocs() {
+      if (!docsListEl) return;
+      const unlocked = isLeadUnlocked();
+      docsListEl.innerHTML = '';
+
+      product.documentos.forEach((doc) => {
+        const li = document.createElement('li');
+        if (unlocked) {
+          const a = document.createElement('a');
+          a.href = doc.file;
+          a.download = doc.filename;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'product-docs__download-link';
+          a.textContent = `${doc.label} (PDF)`;
+          li.appendChild(a);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'product-docs__item-trigger';
+          btn.textContent = doc.label;
+          btn.addEventListener('click', () => openLeadModal());
+          li.appendChild(btn);
+        }
+        docsListEl.appendChild(li);
+      });
+
+      if (openModalBtn) {
+        openModalBtn.textContent = unlocked ? 'Ver descargas' : 'Descarga aquí';
+      }
+      if (docsStatusEl) {
+        docsStatusEl.hidden = !unlocked;
+      }
+    }
+
+    function renderModalDownloads() {
+      if (!modalDownloadsList) return;
+      modalDownloadsList.innerHTML = '';
+
+      if (modalUnlockedProd) {
+        modalUnlockedProd.textContent = `${product.producto} (${product.especie_pagina})`;
+      }
+
+      product.documentos.forEach((doc) => {
+        const li = document.createElement('li');
+        li.className = 'lead-downloads__item';
+
+        const meta = document.createElement('div');
+        meta.className = 'lead-downloads__meta';
+
+        const label = document.createElement('span');
+        label.className = 'lead-downloads__label';
+        label.textContent = doc.label;
+
+        const fileSpan = document.createElement('span');
+        fileSpan.className = 'lead-downloads__file';
+        fileSpan.textContent = doc.filename;
+
+        meta.appendChild(label);
+        meta.appendChild(fileSpan);
+
+        const link = document.createElement('a');
+        link.href = doc.file;
+        link.download = doc.filename;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'lead-downloads__btn';
+        link.textContent = 'Descargar PDF';
+
+        li.appendChild(meta);
+        li.appendChild(link);
+        modalDownloadsList.appendChild(li);
+      });
+    }
+
+    function openLeadModal() {
+      if (!modalEl) return;
+      if (modalContextEl) {
+        modalContextEl.textContent = `${product.producto} · ${product.especie_pagina}`;
+      }
+
+      const unlocked = isLeadUnlocked();
+      if (modalFormView) modalFormView.hidden = unlocked;
+      if (modalDownloadsView) modalDownloadsView.hidden = !unlocked;
+      if (unlocked) renderModalDownloads();
+
+      modalEl.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      if (!unlocked) {
+        const firstInput = document.getElementById('lead-email');
+        if (firstInput) window.setTimeout(() => firstInput.focus(), 60);
+      }
+    }
+
+    function closeLeadModal() {
+      if (!modalEl) return;
+      modalEl.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (openModalBtn) {
+      openModalBtn.addEventListener('click', openLeadModal);
+    }
+
+    if (modalEl) {
+      modalEl.querySelectorAll('[data-close-lead-modal]').forEach((el) => {
+        el.addEventListener('click', closeLeadModal);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modalEl.hidden) {
+          closeLeadModal();
+        }
+      });
+    }
+
+    if (leadForm) {
+      const emailInput = document.getElementById('lead-email');
+      const roleSelect = document.getElementById('lead-role');
+      const recipient = leadForm.dataset.recipient || 'informacion@synbios.com.mx';
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setLeadError(inputEl, errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (inputEl) {
+          inputEl.classList.toggle('is-invalid', Boolean(message));
+          inputEl.setAttribute('aria-invalid', message ? 'true' : 'false');
+        }
+        if (errorEl) errorEl.textContent = message || '';
+      }
+
+      [
+        [emailInput, 'error-lead-email', 'input'],
+        [roleSelect, 'error-lead-role', 'change'],
+      ].forEach(([el, errId, evt]) => {
+        if (!el) return;
+        el.addEventListener(evt, () => setLeadError(el, errId, ''));
+      });
+
+      leadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        let valid = true;
+
+        if (!emailInput || !emailInput.value.trim()) {
+          setLeadError(emailInput, 'error-lead-email', 'Ingresa tu correo electrónico.');
+          valid = false;
+        } else if (!emailPattern.test(emailInput.value.trim())) {
+          setLeadError(emailInput, 'error-lead-email', 'Ingresa un correo electrónico válido.');
+          valid = false;
+        }
+
+        if (!roleSelect || !roleSelect.value) {
+          setLeadError(roleSelect, 'error-lead-role', 'Selecciona tu perfil.');
+          valid = false;
+        }
+
+        if (!valid) {
+          const firstInvalid = leadForm.querySelector('.is-invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const payload = {
+          email: emailInput.value.trim(),
+          perfil: roleSelect.value,
+          producto: product.producto,
+          especie: product.especie_pagina,
+          fabricante: product.fabricante,
+          origen: window.location.href,
+          _subject: `Nuevo Lead Descarga PDF - ${product.producto} (${product.especie_pagina}) | synBios`,
+          _template: 'table',
+        };
+
+        if (leadSubmitBtn) {
+          leadSubmitBtn.disabled = true;
+          leadSubmitBtn.textContent = 'Habilitando descargas...';
+        }
+
+        // Send lead to synBios asynchronously when hosted over HTTP/HTTPS
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        if (isHttp) {
+          try {
+            await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify(payload),
+            });
+          } catch (_err) {
+            // Do not block the visitor from accessing PDFs if network delivery fails
+          }
+        }
+
+        // Emit custom event hook for future CRM / analytics integration
+        document.dispatchEvent(new CustomEvent('synbios:lead', { detail: payload }));
+
+        markLeadUnlocked(payload);
+        renderInlineDocs();
+        renderModalDownloads();
+
+        if (modalFormView) modalFormView.hidden = true;
+        if (modalDownloadsView) modalDownloadsView.hidden = false;
+
+        if (leadSubmitBtn) {
+          leadSubmitBtn.disabled = false;
+          leadSubmitBtn.textContent = 'Desbloquear descargas';
+        }
+      });
+    }
+
+    renderInlineDocs();
+  }
+
+  /* ========================================================================
      Bootstrap
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    initCatalogMenus();
     initNavigation();
     initSearch();
     initHeroCarousel();
@@ -793,5 +1497,6 @@
     initScrollReveal();
     initPurposeCards();
     initPartnersTimeline();
+    initProductPage();
   });
 })();
