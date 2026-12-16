@@ -1070,7 +1070,7 @@
         return matches.map((p) => ({
           label:
             countsByProduct.get(p.producto) > 1
-              ? `${p.producto} (${p.especie_pagina})`
+              ? `${p.producto} · ${p.especie_pagina}`
               : p.producto,
           href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
           slug: p.id_slug,
@@ -1159,44 +1159,88 @@
     if (speciesTagEl) speciesTagEl.textContent = product.especie_pagina;
     if (bannerDescEl) bannerDescEl.textContent = product.descripcion_banner;
 
-    // 3. Product Logo & Description
+    // 3. Product Logo (or crisp typographic wordmark if dedicated product logo not uploaded yet) & Description
     const productLogoEl = document.getElementById('product-logo-img');
-    const productDescEl = document.getElementById('product-description');
-    if (productLogoEl) {
-      productLogoEl.src = product.logo_producto;
-      productLogoEl.alt = product.producto;
+    const productWordmarkEl = document.getElementById('product-wordmark');
+    const productDescWrap = document.getElementById('product-description-wrap');
+
+    if (productLogoEl && productWordmarkEl) {
+      if (product.logo_producto) {
+        productLogoEl.hidden = false;
+        productWordmarkEl.hidden = true;
+        productLogoEl.src = product.logo_producto;
+        productLogoEl.alt = product.producto;
+        productLogoEl.onerror = () => {
+          productLogoEl.hidden = true;
+          productWordmarkEl.textContent = product.producto;
+          productWordmarkEl.hidden = false;
+        };
+      } else {
+        productLogoEl.hidden = true;
+        productWordmarkEl.textContent = product.producto;
+        productWordmarkEl.hidden = false;
+      }
     }
-    if (productDescEl) {
-      productDescEl.innerHTML = '';
-      const strong = document.createElement('strong');
-      strong.textContent = product.descripcion_lead;
-      productDescEl.appendChild(strong);
-      productDescEl.appendChild(document.createTextNode(product.descripcion_resto));
+
+    if (productDescWrap) {
+      productDescWrap.innerHTML = '';
+      const paragraphs = (product.descripcion_resto || '').split(/\n\s*\n/);
+      paragraphs.forEach((paraText, index) => {
+        const pEl = document.createElement('p');
+        pEl.className = 'product-sheet__description';
+        if (index === 0 && product.descripcion_lead) {
+          const strong = document.createElement('strong');
+          strong.textContent = product.descripcion_lead;
+          pEl.appendChild(strong);
+          pEl.appendChild(document.createTextNode(paraText));
+        } else {
+          pEl.textContent = paraText.trim();
+        }
+        productDescWrap.appendChild(pEl);
+      });
     }
 
     // 4. Manufacturer Logo
     const manufacturerLogoEl = document.getElementById('manufacturer-logo-img');
-    if (manufacturerLogoEl) {
+    if (manufacturerLogoEl && product.logo_fabricante) {
       manufacturerLogoEl.src = product.logo_fabricante;
       manufacturerLogoEl.alt = product.fabricante;
     }
 
-    // 5. Uso y Dosificación Table
+    // 5. Uso y Dosificación Table + Precaución (hide cleanly for non-dosed items like physical covers)
+    const dosageBlockEl = document.getElementById('dosage-block');
     const unitHeaderEl = document.getElementById('dosage-unit-header');
     const tableBodyEl = document.getElementById('dosage-table-body');
-    if (unitHeaderEl) unitHeaderEl.textContent = product.unidad_dosificacion;
-    if (tableBodyEl) {
-      tableBodyEl.innerHTML = '';
-      product.uso_dosificacion.forEach((row) => {
-        const tr = document.createElement('tr');
-        const tdSpecies = document.createElement('td');
-        tdSpecies.textContent = row.especie;
-        const tdDose = document.createElement('td');
-        tdDose.textContent = row.dosis;
-        tr.appendChild(tdSpecies);
-        tr.appendChild(tdDose);
-        tableBodyEl.appendChild(tr);
-      });
+    const cautionEl = document.getElementById('dosage-caution');
+    const hasDosageRows =
+      Array.isArray(product.uso_dosificacion) && product.uso_dosificacion.length > 0;
+
+    if (dosageBlockEl) {
+      dosageBlockEl.hidden = !hasDosageRows;
+    }
+    if (hasDosageRows) {
+      if (unitHeaderEl) unitHeaderEl.textContent = product.unidad_dosificacion;
+      if (tableBodyEl) {
+        tableBodyEl.innerHTML = '';
+        product.uso_dosificacion.forEach((row) => {
+          const tr = document.createElement('tr');
+          const tdSpecies = document.createElement('td');
+          tdSpecies.textContent = row.especie;
+          const tdDose = document.createElement('td');
+          tdDose.textContent = row.dosis;
+          tr.appendChild(tdSpecies);
+          tr.appendChild(tdDose);
+          tableBodyEl.appendChild(tr);
+        });
+      }
+    }
+    if (cautionEl) {
+      if (product.precaucion) {
+        cautionEl.textContent = product.precaucion;
+        cautionEl.hidden = false;
+      } else {
+        cautionEl.hidden = true;
+      }
     }
 
     // 6. Presentaciones
@@ -1212,7 +1256,10 @@
     if (speciesNav && speciesLinksWrap) {
       if (siblings.length <= 1) {
         speciesNav.hidden = true;
+        if (speciesNavLabel) speciesNavLabel.textContent = '';
+        speciesLinksWrap.innerHTML = '';
       } else {
+        speciesNav.hidden = false;
         if (speciesNavLabel) {
           speciesNavLabel.textContent = `Ver ${product.producto} por especie:`;
         }
@@ -1268,79 +1315,107 @@
       }
     }
 
+    const hasDocs = Array.isArray(product.documentos) && product.documentos.length > 0;
+    const defaultDocLabels = ['Hoja de Producto', 'Hoja de Seguridad', 'Hoja Técnica'];
+
     function renderInlineDocs() {
       if (!docsListEl) return;
       const unlocked = isLeadUnlocked();
       docsListEl.innerHTML = '';
 
-      product.documentos.forEach((doc) => {
-        const li = document.createElement('li');
-        if (unlocked) {
-          const a = document.createElement('a');
-          a.href = doc.file;
-          a.download = doc.filename;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.className = 'product-docs__download-link';
-          a.textContent = `${doc.label} (PDF)`;
-          li.appendChild(a);
-        } else {
+      if (hasDocs) {
+        product.documentos.forEach((doc) => {
+          const li = document.createElement('li');
+          if (unlocked) {
+            const a = document.createElement('a');
+            a.href = doc.file;
+            a.download = doc.filename;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'product-docs__download-link';
+            a.textContent = `${doc.label} (PDF)`;
+            li.appendChild(a);
+          } else {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'product-docs__item-trigger';
+            btn.textContent = doc.label;
+            btn.addEventListener('click', () => openLeadModal());
+            li.appendChild(btn);
+          }
+          docsListEl.appendChild(li);
+        });
+
+        if (openModalBtn) {
+          openModalBtn.textContent = unlocked ? 'Ver descargas' : 'Descarga aquí';
+        }
+        if (docsStatusEl) {
+          docsStatusEl.textContent = 'Documentos desbloqueados. Haz clic en cualquiera para descargar.';
+          docsStatusEl.hidden = !unlocked;
+        }
+      } else {
+        defaultDocLabels.forEach((label) => {
+          const li = document.createElement('li');
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'product-docs__item-trigger';
-          btn.textContent = doc.label;
+          btn.textContent = label;
           btn.addEventListener('click', () => openLeadModal());
           li.appendChild(btn);
-        }
-        docsListEl.appendChild(li);
-      });
+          docsListEl.appendChild(li);
+        });
 
-      if (openModalBtn) {
-        openModalBtn.textContent = unlocked ? 'Ver descargas' : 'Descarga aquí';
-      }
-      if (docsStatusEl) {
-        docsStatusEl.hidden = !unlocked;
+        if (openModalBtn) {
+          openModalBtn.textContent = 'Solicitar fichas';
+        }
+        if (docsStatusEl) {
+          docsStatusEl.hidden = true;
+        }
       }
     }
 
     function renderModalDownloads() {
       if (!modalDownloadsList) return;
       modalDownloadsList.innerHTML = '';
+      const successMsgEl = document.getElementById('lead-success-msg');
 
-      if (modalUnlockedProd) {
-        modalUnlockedProd.textContent = `${product.producto} (${product.especie_pagina})`;
+      if (hasDocs) {
+        if (successMsgEl) {
+          successMsgEl.innerHTML = `¡Gracias! Tus datos fueron registrados. Ya puedes descargar la documentación disponible de <strong>${product.producto} (${product.especie_pagina})</strong>:`;
+        }
+        product.documentos.forEach((doc) => {
+          const li = document.createElement('li');
+          li.className = 'lead-downloads__item';
+
+          const meta = document.createElement('div');
+          meta.className = 'lead-downloads__meta';
+
+          const label = document.createElement('span');
+          label.className = 'lead-downloads__label';
+          label.textContent = doc.label;
+
+          const fileSpan = document.createElement('span');
+          fileSpan.className = 'lead-downloads__file';
+          fileSpan.textContent = doc.filename;
+
+          meta.appendChild(label);
+          meta.appendChild(fileSpan);
+
+          const link = document.createElement('a');
+          link.href = doc.file;
+          link.download = doc.filename;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'lead-downloads__btn';
+          link.textContent = 'Descargar PDF';
+
+          li.appendChild(meta);
+          li.appendChild(link);
+          modalDownloadsList.appendChild(li);
+        });
+      } else if (successMsgEl) {
+        successMsgEl.innerHTML = `¡Gracias! Recibimos tu solicitud para <strong>${product.producto} (${product.especie_pagina})</strong>. Nuestro equipo te enviará las fichas técnicas directamente a tu correo electrónico.`;
       }
-
-      product.documentos.forEach((doc) => {
-        const li = document.createElement('li');
-        li.className = 'lead-downloads__item';
-
-        const meta = document.createElement('div');
-        meta.className = 'lead-downloads__meta';
-
-        const label = document.createElement('span');
-        label.className = 'lead-downloads__label';
-        label.textContent = doc.label;
-
-        const fileSpan = document.createElement('span');
-        fileSpan.className = 'lead-downloads__file';
-        fileSpan.textContent = doc.filename;
-
-        meta.appendChild(label);
-        meta.appendChild(fileSpan);
-
-        const link = document.createElement('a');
-        link.href = doc.file;
-        link.download = doc.filename;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.className = 'lead-downloads__btn';
-        link.textContent = 'Descargar PDF';
-
-        li.appendChild(meta);
-        li.appendChild(link);
-        modalDownloadsList.appendChild(li);
-      });
     }
 
     function openLeadModal() {
@@ -1349,7 +1424,7 @@
         modalContextEl.textContent = `${product.producto} · ${product.especie_pagina}`;
       }
 
-      const unlocked = isLeadUnlocked();
+      const unlocked = hasDocs && isLeadUnlocked();
       if (modalFormView) modalFormView.hidden = unlocked;
       if (modalDownloadsView) modalDownloadsView.hidden = !unlocked;
       if (unlocked) renderModalDownloads();

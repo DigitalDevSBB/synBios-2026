@@ -90,10 +90,6 @@
             <li class="navbar__item">
               <a href="contacto.html" class="navbar__link">Contacto</a>
             </li>
-
-            <li class="navbar__item">
-              <a href="somos.html" class="navbar__link">Somos</a>
-            </li>
           </ul>
         </nav>
 
@@ -222,8 +218,9 @@
                     width="120"
                     height="66"
                   >
+                  <div class="product-sheet__product-wordmark" id="product-wordmark" hidden></div>
                 </div>
-                <div class="product-sheet__desc-col">
+                <div class="product-sheet__desc-col" id="product-description-wrap">
                   <p class="product-sheet__description" id="product-description">
                     <strong>A-Max Ultra</strong> es un prebiótico ultra-concentrado fabricado a base de cultivo de levadura que mejora la digestibilidad de nutrientes en aves.
                   </p>
@@ -281,7 +278,7 @@
 
                 <!-- Col 3: Uso y Dosificación + Presentaciones -->
                 <div class="product-sheet__specs">
-                  <div class="product-block">
+                  <div class="product-block" id="dosage-block">
                     <div class="product-block__heading">
                       <img
                         src="Assets/Productos/Iconos/icono_Uso%20y%20Dosificacion.png"
@@ -309,6 +306,7 @@
                           </tr>
                         </tbody>
                       </table>
+                      <p class="dosage-caution" id="dosage-caution" hidden></p>
                     </div>
                   </div>
 
@@ -329,11 +327,9 @@
                 </div>
               </div>
 
-              <!-- Sibling Species Switcher for same product -->
-              <nav class="product-species-nav" id="product-species-nav" aria-label="Otras especies para este producto">
-                <span class="product-species-nav__label" id="product-species-nav-label">
-                  Ver A-MAX Ultra por especie:
-                </span>
+              <!-- Sibling Species Switcher for same product (hidden when product has only 1 species) -->
+              <nav class="product-species-nav" id="product-species-nav" aria-label="Otras especies para este producto" hidden>
+                <span class="product-species-nav__label" id="product-species-nav-label"></span>
                 <div class="product-species-nav__list" id="product-species-links"></div>
               </nav>
             </div>
