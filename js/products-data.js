@@ -7,10 +7,10 @@
 window.SYNBIOS_CATALOG = (function () {
   const MENU_MASTER = {
     especies: [
+      'Aqua',
       'Aves',
       'Borregos y Cabras',
       'Caballos',
-      'Camarones',
       'Cerdos',
       'Conejos',
       'Forrajes',
@@ -1931,10 +1931,10 @@ window.SYNBIOS_CATALOG = (function () {
         "producto":  "BioPlus 2B y 2B-20",
         "tipo_producto":  "Probióticos",
         "fabricante":  "Novonesis",
-        "grupo_especie":  "Camarones",
+        "grupo_especie":  "Aqua",
         "especie_pagina":  "Camarones",
         "subespecies":  [
-                            "Todos los camarones"
+                            "Camarones"
                         ],
         "banner_especie":  "Assets/Productos/Banner%20especies/banner_camarones.png",
         "banner_fallback":  "",
