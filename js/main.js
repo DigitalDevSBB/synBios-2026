@@ -15,6 +15,39 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /**
+   * Strip limited inline formatting tags (<em>, <sub>, <sup>) for plain-text contexts
+   * such as <meta name="description"> and catalog search indexing.
+   */
+  function stripInlineTags(value) {
+    return String(value || '').replace(/<\/?(?:em|sub|sup)>/gi, '');
+  }
+
+  /**
+   * Safely append text containing limited inline tags (<em>, <sub>, <sup>)
+   * using DOM nodes without raw innerHTML injection.
+   */
+  function appendFormattedText(parentEl, rawText) {
+    const text = String(rawText || '');
+    const tokenPattern = /<(em|sub|sup)>([\s\S]*?)<\/\1>/gi;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = tokenPattern.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parentEl.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const tagEl = document.createElement(match[1].toLowerCase());
+      tagEl.textContent = match[2];
+      parentEl.appendChild(tagEl);
+      lastIndex = tokenPattern.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      parentEl.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
   /* ========================================================================
      1. Navbar Expandable Search
      ======================================================================== */
@@ -90,7 +123,7 @@
     };
 
     function normalizeText(value) {
-      return String(value || '')
+      return stripInlineTags(value)
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
@@ -817,7 +850,7 @@
       return;
     }
 
-    const { products, MENU_MASTER } = window.SYNBIOS_CATALOG;
+    const { products, MENU_MASTER, COMING_SOON = [] } = window.SYNBIOS_CATALOG;
     const currentSlug = new URLSearchParams(window.location.search).get('id') || '';
     const currentProduct = currentSlug
       ? products.find((item) => item.id_slug === currentSlug) || null
@@ -873,6 +906,20 @@
         }
 
         links.forEach((linkInfo) => {
+          if (linkInfo.comingSoon) {
+            const item = document.createElement('span');
+            item.className = 'megamenu__coming-soon';
+            item.setAttribute('aria-disabled', 'true');
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = linkInfo.label;
+            const badge = document.createElement('span');
+            badge.className = 'megamenu__badge';
+            badge.textContent = 'Próximamente';
+            item.appendChild(labelSpan);
+            item.appendChild(badge);
+            col3.appendChild(item);
+            return;
+          }
           const a = document.createElement('a');
           a.setAttribute('role', 'menuitem');
           a.className = 'megamenu__link';
@@ -903,11 +950,25 @@
           return;
         }
 
-        col2Items.forEach((value) => {
+        col2Items.forEach((entry) => {
+          const value = typeof entry === 'string' ? entry : entry.value;
+          const isComingSoon = typeof entry === 'object' && entry !== null && Boolean(entry.comingSoon);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'megamenu__item';
-          btn.textContent = value;
+          btn.dataset.value = value;
+          if (isComingSoon) {
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'megamenu__item-label';
+            labelSpan.textContent = value;
+            const badge = document.createElement('span');
+            badge.className = 'megamenu__badge';
+            badge.textContent = 'Próximamente';
+            btn.appendChild(labelSpan);
+            btn.appendChild(badge);
+          } else {
+            btn.textContent = value;
+          }
           if (value === selected2) btn.classList.add('is-selected');
 
           const selectCol2 = (event) => {
@@ -915,7 +976,7 @@
             if (selected2 === value) return;
             selected2 = value;
             col2.querySelectorAll('.megamenu__item').forEach((el) => {
-              el.classList.toggle('is-selected', el.textContent === selected2);
+              el.classList.toggle('is-selected', el.dataset.value === selected2);
             });
             renderCol3();
           };
@@ -1011,11 +1072,16 @@
                 : [p.especie_pagina];
             subs.forEach((s) => subSet.add(s));
           });
+        COMING_SOON
+          .filter((item) => item.grupo_especie === selectedGroup)
+          .forEach((item) => {
+            (item.subespecies || []).forEach((s) => subSet.add(s));
+          });
         return Array.from(subSet);
       },
       getCol3Links(selectedGroup, selectedSub) {
         const seen = new Set();
-        return products
+        const activeLinks = products
           .filter((p) => {
             if (getSpeciesGroup(p) !== selectedGroup) return false;
             const subs =
@@ -1034,6 +1100,18 @@
             href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
             slug: p.id_slug,
           }));
+        const upcomingLinks = COMING_SOON
+          .filter(
+            (item) =>
+              item.grupo_especie === selectedGroup &&
+              Array.isArray(item.subespecies) &&
+              item.subespecies.includes(selectedSub)
+          )
+          .map((item) => ({
+            label: item.producto,
+            comingSoon: true,
+          }));
+        return [...activeLinks, ...upcomingLinks];
       },
     });
 
@@ -1053,6 +1131,9 @@
             .filter((p) => p.tipo_producto === selectedType)
             .map(getSpeciesGroup)
         );
+        COMING_SOON
+          .filter((item) => item.tipo_producto === selectedType)
+          .forEach((item) => matchingGroups.add(item.grupo_especie));
         return mergeOrdered(
           MENU_MASTER.especies,
           Array.from(matchingGroups)
@@ -1067,7 +1148,7 @@
         matches.forEach((p) => {
           countsByProduct.set(p.producto, (countsByProduct.get(p.producto) || 0) + 1);
         });
-        return matches.map((p) => ({
+        const activeLinks = matches.map((p) => ({
           label:
             countsByProduct.get(p.producto) > 1
               ? `${p.producto} · ${p.especie_pagina}`
@@ -1075,6 +1156,17 @@
           href: `producto.html?id=${encodeURIComponent(p.id_slug)}`,
           slug: p.id_slug,
         }));
+        const upcomingLinks = COMING_SOON
+          .filter(
+            (item) =>
+              item.tipo_producto === selectedType &&
+              item.grupo_especie === selectedGroup
+          )
+          .map((item) => ({
+            label: item.producto,
+            comingSoon: true,
+          }));
+        return [...activeLinks, ...upcomingLinks];
       },
     });
 
@@ -1093,7 +1185,13 @@
         products
           .filter((p) => p.fabricante === selectedBrand)
           .forEach((p) => prodSet.add(p.producto));
-        return Array.from(prodSet);
+        const items = Array.from(prodSet);
+        COMING_SOON
+          .filter((item) => item.fabricante === selectedBrand && !prodSet.has(item.producto))
+          .forEach((item) => {
+            items.push({ value: item.producto, comingSoon: true });
+          });
+        return items;
       },
       getCol3Links(selectedBrand, selectedProduct) {
         return products
@@ -1130,7 +1228,7 @@
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
-        `${product.descripcion_lead}${product.descripcion_resto}`
+        stripInlineTags(`${product.descripcion_lead}${product.descripcion_resto}`)
       );
     }
 
@@ -1192,9 +1290,9 @@
           const strong = document.createElement('strong');
           strong.textContent = product.descripcion_lead;
           pEl.appendChild(strong);
-          pEl.appendChild(document.createTextNode(paraText));
+          appendFormattedText(pEl, paraText);
         } else {
-          pEl.textContent = paraText.trim();
+          appendFormattedText(pEl, paraText.trim());
         }
         productDescWrap.appendChild(pEl);
       });
@@ -1227,7 +1325,7 @@
           const tdSpecies = document.createElement('td');
           tdSpecies.textContent = row.especie;
           const tdDose = document.createElement('td');
-          tdDose.textContent = row.dosis;
+          appendFormattedText(tdDose, row.dosis);
           tr.appendChild(tdSpecies);
           tr.appendChild(tdDose);
           tableBodyEl.appendChild(tr);

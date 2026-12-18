@@ -1,7 +1,7 @@
 /**
  * synBios Products Catalog Data & Mega-Menu Taxonomy
  * Generated from: plantilla_productos_por_especie_synbios.csv
- * Total product-species pages: 130
+ * Total product-species pages: 127
  */
 
 window.SYNBIOS_CATALOG = (function () {
@@ -10,6 +10,7 @@ window.SYNBIOS_CATALOG = (function () {
       'Aves',
       'Borregos y Cabras',
       'Caballos',
+      'Camarones',
       'Cerdos',
       'Conejos',
       'Forrajes',
@@ -41,6 +42,16 @@ window.SYNBIOS_CATALOG = (function () {
       'Zinpro',
     ],
   };
+
+  const COMING_SOON = [
+    {
+      producto: 'CalBal Pro',
+      fabricante: 'Chemlock Nutrition',
+      tipo_producto: 'Desafíos',
+      grupo_especie: 'Ganado de leche',
+      subespecies: ['Todo el ganado de leche'],
+    },
+  ];
 
   const products = [
     {
@@ -1916,6 +1927,45 @@ window.SYNBIOS_CATALOG = (function () {
         "presentaciones":  "Saco de 18.18kg / Saco de 22.68 kg respectivamente"
     },
     {
+        "id_slug":  "bioplus-2b-y-2b-20-camarones",
+        "producto":  "BioPlus 2B y 2B-20",
+        "tipo_producto":  "Probióticos",
+        "fabricante":  "Novonesis",
+        "grupo_especie":  "Camarones",
+        "especie_pagina":  "Camarones",
+        "subespecies":  [
+                            "Todos los camarones"
+                        ],
+        "banner_especie":  "Assets/Productos/Banner%20especies/banner_camarones.png",
+        "banner_fallback":  "",
+        "descripcion_banner":  "Balance microbiano, productividad consistente en sus camarones.",
+        "logo_producto":  "Assets/Productos/Logos%20productos/Logo_BioPlus2B20.jpg",
+        "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/novonesis%20logo.png",
+        "descripcion_lead":  "BioPlus 2B y BioPlus 2B-20",
+        "descripcion_resto":  " son la combinación de 2 cepas propias de Bacillus que mejoran la productividad acuícola consistentemente.",
+        "documentos":  [
+                           {
+                               "label":  "Hoja de Producto",
+                               "file":  "Assets/Productos/PDF/BioPlus%202B%20y%202B-20/bioplus%202b%2020%20HP.pdf",
+                               "filename":  "bioplus 2b 20 HP.pdf"
+                           },
+                           {
+                               "label":  "Hoja de Seguridad",
+                               "file":  "Assets/Productos/PDF/BioPlus%202B%20y%202B-20/bioplus%202b%2020%20HS.pdf",
+                               "filename":  "bioplus 2b 20 HS.pdf"
+                           }
+                       ],
+        "unidad_dosificacion":  "g/ton",
+        "uso_dosificacion":  [
+                                 {
+                                     "especie":  "BioPlus 2B",
+                                     "dosis":  "500 g/ton"
+                                 }
+                             ],
+        "precaucion":  "",
+        "presentaciones":  "Saco de 18.18kg / Saco de 22.68 kg respectivamente"
+    },
+    {
         "id_slug":  "bioplus-2b-y-2b-20-cerdos-lechones-destete",
         "producto":  "BioPlus 2B y 2B-20",
         "tipo_producto":  "Probióticos",
@@ -2091,7 +2141,7 @@ window.SYNBIOS_CATALOG = (function () {
         "logo_producto":  "Assets/Productos/Logos%20productos/BioPlus%20YC.png",
         "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/novonesis%20logo.png",
         "descripcion_lead":  "BioPlus YC",
-        "descripcion_resto":  " Probiótico con cepas naturales seleccionadas de Bacillus subtilis (DMS27273) y Bacillus licheniformis (DSM5749) que han demostrado ayudar a promover la estabilidad del tracto digestivo y promueve la digestibilidad de nutrientes.",
+        "descripcion_resto":  " Probiótico con cepas naturales seleccionadas de <em>Bacillus subtilis</em> (DMS27273) y <em>Bacillus licheniformis</em> (DSM5749) que han demostrado ayudar a promover la estabilidad del tracto digestivo y promueve la digestibilidad de nutrientes.",
         "documentos":  [
                            {
                                "label":  "Hoja de Producto",
@@ -2108,45 +2158,11 @@ window.SYNBIOS_CATALOG = (function () {
         "uso_dosificacion":  [
                                  {
                                      "especie":  "Cerdos",
-                                     "dosis":  "Añadir 55 g/ton métrica de alimento. Para proveer 1.27 x 106 UFC/gramo de alimento terminado."
+                                     "dosis":  "Añadir 55 g/ton métrica de alimento. Para proveer 1.27 x 10<sub>6</sub> UFC/gramo de alimento terminado."
                                  }
                              ],
         "precaucion":  "",
         "presentaciones":  "Saco de 25 kg"
-    },
-    {
-        "id_slug":  "calbal-ganado-de-leche",
-        "producto":  "CalBal",
-        "tipo_producto":  "Desafíos",
-        "fabricante":  "Chemlock Nutrition",
-        "grupo_especie":  "Ganado de leche",
-        "especie_pagina":  "Ganado de leche",
-        "subespecies":  [
-                            "Todo el ganado de leche"
-                        ],
-        "banner_especie":  "Assets/Productos/Banner%20especies/banner_ganado-leche.jpg",
-        "banner_fallback":  "Assets/Home/banner_ganado-leche.png",
-        "descripcion_banner":  "Mejora el rendimiento de las vacas en transición",
-        "logo_producto":  "Assets/Productos/Logos%20productos/CalBal.png",
-        "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/Chemlock%20nutrition%20logo.png",
-        "descripcion_lead":  "CalBal",
-        "descripcion_resto":  " Fuente sintética de Zeolita para la fabricación de alimento balanceado para ganado lechero, que apoya la homeostasis de Calcio y Fósforo durante el periodo de transición en la vaca lechera.",
-        "documentos":  [
-                           {
-                               "label":  "Hoja de Seguridad",
-                               "file":  "Assets/Productos/PDF/CalBal/chnut_CalBal_HS.pdf",
-                               "filename":  "chnut_CalBal_HS.pdf"
-                           }
-                       ],
-        "unidad_dosificacion":  "kg/ton",
-        "uso_dosificacion":  [
-                                 {
-                                     "especie":  "Ganado de leche",
-                                     "dosis":  "20 kg/ton por tonelada de alimento balanceado."
-                                 }
-                             ],
-        "precaucion":  "",
-        "presentaciones":  "Saco de 22.68 Kg"
     },
     {
         "id_slug":  "celmanax-dry-aves",
@@ -2801,7 +2817,7 @@ window.SYNBIOS_CATALOG = (function () {
         "logo_producto":  "Assets/Productos/Logos%20productos/GalliPro_logo.png",
         "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/novonesis%20logo.png",
         "descripcion_lead":  "GalliPro",
-        "descripcion_resto":  " Probiótico de única cepa Bacillus subtilis HLB, para apoyar la digestión y la disponibilidad de los nutrientes del alimento.",
+        "descripcion_resto":  " Probiótico de única cepa <em>Bacillus subtilis</em> HLB, para apoyar la digestión y la disponibilidad de los nutrientes del alimento.",
         "documentos":  [
                            {
                                "label":  "Hoja de Producto",
@@ -2818,7 +2834,7 @@ window.SYNBIOS_CATALOG = (function () {
         "uso_dosificacion":  [
                                  {
                                      "especie":  "Aves / Pavos",
-                                     "dosis":  "Para proveer 8x105 UFC/g de alimento, añadir 11 g por tonelada métrica de alimento terminado."
+                                     "dosis":  "Para proveer 8x10<sub>5</sub> UFC/g de alimento, añadir 11 g por tonelada métrica de alimento terminado."
                                  }
                              ],
         "precaucion":  "",
@@ -2840,7 +2856,7 @@ window.SYNBIOS_CATALOG = (function () {
         "logo_producto":  "Assets/Productos/Logos%20productos/Gallipro%20fit%20logo.png",
         "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/novonesis%20logo.png",
         "descripcion_lead":  "GalliPro Fit",
-        "descripcion_resto":  " Probiótico con 3 cepas seleccionadas cuidadosamente: Bacillus subtilis (King DSM32324)\nBacillus subtilis (Queen DSM32325), Bacillus amyloliquefaeciens (Knight DSM25840). \nMejora la integridad intestinal, la digestibilidad y absorción del alimento.",
+        "descripcion_resto":  " Probiótico con 3 cepas seleccionadas cuidadosamente: <em>Bacillus subtilis</em> (King DSM32324)\n<em>Bacillus subtilis</em> (Queen DSM32325), <em>Bacillus amyloliquefaeciens</em> (Knight DSM25840). \nMejora la integridad intestinal, la digestibilidad y absorción del alimento.",
         "documentos":  [
                            {
                                "label":  "Hoja de Producto",
@@ -2857,7 +2873,7 @@ window.SYNBIOS_CATALOG = (function () {
         "uso_dosificacion":  [
                                  {
                                      "especie":  "Aves",
-                                     "dosis":  "Para proveer 1.6x106 UFC/g de alimento, añadir 11 g de alimento por tonelada métrica de alimento terminado."
+                                     "dosis":  "Para proveer 1.6x10<sub>6</sub> UFC/g de alimento, añadir 11 g de alimento por tonelada métrica de alimento terminado."
                                  }
                              ],
         "precaucion":  "",
@@ -2879,7 +2895,7 @@ window.SYNBIOS_CATALOG = (function () {
         "logo_producto":  "Assets/Productos/Logos%20productos/GalliProTect.png",
         "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/novonesis%20logo.png",
         "descripcion_lead":  "GalliPro Tect",
-        "descripcion_resto":  " es un probiótico concentrado de Bacillus licheniformis para mantener el intestino sano en aves.",
+        "descripcion_resto":  " es un probiótico concentrado de <em>Bacillus licheniformis</em> para mantener el intestino sano en aves.",
         "documentos":  [
                            {
                                "label":  "Hoja de Producto",
@@ -4055,45 +4071,6 @@ window.SYNBIOS_CATALOG = (function () {
         "presentaciones":  "Saco de 25 Kg"
     },
     {
-        "id_slug":  "propath-fe-mascotas",
-        "producto":  "Propath Fe",
-        "tipo_producto":  "Nutrientes",
-        "fabricante":  "Zinpro",
-        "grupo_especie":  "Mascotas",
-        "especie_pagina":  "Mascotas",
-        "subespecies":  [
-                            "Todas las mascotas"
-                        ],
-        "banner_especie":  "Assets/Productos/Banner%20especies/banner_mascotas.jpg",
-        "banner_fallback":  "",
-        "descripcion_banner":  "Proporciona beneficios a los animales",
-        "logo_producto":  "Assets/Productos/Logos%20productos/propath%20fe.png",
-        "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/zinpro%20logo.png",
-        "descripcion_lead":  "Propath Fe",
-        "descripcion_resto":  " Ingrediente nutricional para alimentos de todas las especies que contiene hierro orgánico.",
-        "documentos":  [
-                           {
-                               "label":  "Hoja de Producto",
-                               "file":  "Assets/Productos/PDF/ProPath%20Fe/zn%20pro%20path%20fe%20150%20hp.pdf",
-                               "filename":  "zn pro path fe 150 hp.pdf"
-                           },
-                           {
-                               "label":  "Hoja de Seguridad",
-                               "file":  "Assets/Productos/PDF/ProPath%20Fe/zn%20propath%20fe%20150%20hs.pdf",
-                               "filename":  "zn propath fe 150 hs.pdf"
-                           }
-                       ],
-        "unidad_dosificacion":  "Dosis",
-        "uso_dosificacion":  [
-                                 {
-                                     "especie":  "Mascotas",
-                                     "dosis":  "Consultar ficha técnica / asesor synBios"
-                                 }
-                             ],
-        "precaucion":  "",
-        "presentaciones":  "Saco de 25 Kg"
-    },
-    {
         "id_slug":  "propath-mn-150-aves-gallinas",
         "producto":  "Propath Mn 150",
         "tipo_producto":  "Nutrientes",
@@ -4282,45 +4259,6 @@ window.SYNBIOS_CATALOG = (function () {
         "uso_dosificacion":  [
                                  {
                                      "especie":  "Ganado de carne",
-                                     "dosis":  "Consultar ficha técnica / asesor synBios"
-                                 }
-                             ],
-        "precaucion":  "",
-        "presentaciones":  "Saco de 25 Kg"
-    },
-    {
-        "id_slug":  "propath-mn-150-mascotas",
-        "producto":  "Propath Mn 150",
-        "tipo_producto":  "Nutrientes",
-        "fabricante":  "Zinpro",
-        "grupo_especie":  "Mascotas",
-        "especie_pagina":  "Mascotas",
-        "subespecies":  [
-                            "Todas las mascotas"
-                        ],
-        "banner_especie":  "Assets/Productos/Banner%20especies/banner_mascotas.jpg",
-        "banner_fallback":  "",
-        "descripcion_banner":  "Proporciona beneficios a los animales",
-        "logo_producto":  "Assets/Productos/Logos%20productos/propath%20mn.png",
-        "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/zinpro%20logo.png",
-        "descripcion_lead":  "Propath Mn 150",
-        "descripcion_resto":  " Ingrediente nutricional para alimentos de todas las especies que contiene manganeso orgánico.",
-        "documentos":  [
-                           {
-                               "label":  "Hoja de Producto",
-                               "file":  "Assets/Productos/PDF/ProPath%20MN%20150/zn%20propath%20mn%20150%20hp.pdf",
-                               "filename":  "zn propath mn 150 hp.pdf"
-                           },
-                           {
-                               "label":  "Hoja de Seguridad",
-                               "file":  "Assets/Productos/PDF/ProPath%20MN%20150/zn%20propath%20mn%20150%20hs.pdf",
-                               "filename":  "zn propath mn 150 hs.pdf"
-                           }
-                       ],
-        "unidad_dosificacion":  "Dosis",
-        "uso_dosificacion":  [
-                                 {
-                                     "especie":  "Mascotas",
                                      "dosis":  "Consultar ficha técnica / asesor synBios"
                                  }
                              ],
@@ -4555,45 +4493,6 @@ window.SYNBIOS_CATALOG = (function () {
         "uso_dosificacion":  [
                                  {
                                      "especie":  "Ganado de carne",
-                                     "dosis":  "Consultar ficha técnica / asesor synBios"
-                                 }
-                             ],
-        "precaucion":  "",
-        "presentaciones":  "Saco de 25 Kg"
-    },
-    {
-        "id_slug":  "propath-zn-170-mascotas",
-        "producto":  "Propath Zn 170",
-        "tipo_producto":  "Nutrientes",
-        "fabricante":  "Zinpro",
-        "grupo_especie":  "Mascotas",
-        "especie_pagina":  "Mascotas",
-        "subespecies":  [
-                            "Todas las mascotas"
-                        ],
-        "banner_especie":  "Assets/Productos/Banner%20especies/banner_mascotas.jpg",
-        "banner_fallback":  "",
-        "descripcion_banner":  "Proporciona beneficios a los animales",
-        "logo_producto":  "Assets/Productos/Logos%20productos/propath%20zn.png",
-        "logo_fabricante":  "Assets/Productos/Logos%20fabricantes/zinpro%20logo.png",
-        "descripcion_lead":  "Propath Zn 170",
-        "descripcion_resto":  " Ingrediente nutricional para alimentos de todas las especies que contiene zinc orgánico",
-        "documentos":  [
-                           {
-                               "label":  "Hoja de Producto",
-                               "file":  "Assets/Productos/PDF/ProPath%20Zn%20170/zn%20propath%20zn%20170%20hp.pdf",
-                               "filename":  "zn propath zn 170 hp.pdf"
-                           },
-                           {
-                               "label":  "Hoja de Seguridad",
-                               "file":  "Assets/Productos/PDF/ProPath%20Zn%20170/zn%20propath%20zn%20170%20hs.pdf",
-                               "filename":  "zn propath zn 170 hs.pdf"
-                           }
-                       ],
-        "unidad_dosificacion":  "Dosis",
-        "uso_dosificacion":  [
-                                 {
-                                     "especie":  "Mascotas",
                                      "dosis":  "Consultar ficha técnica / asesor synBios"
                                  }
                              ],
@@ -5288,6 +5187,7 @@ window.SYNBIOS_CATALOG = (function () {
   return {
     products,
     MENU_MASTER,
+    COMING_SOON,
     getBySlug(slug) {
       return products.find((p) => p.id_slug === slug) || products[0];
     },
